@@ -170,7 +170,7 @@ export default {
       {
         id: 'quality',
         name: 'Testing and delivery',
-        items: ['CI/CD (GitHub Actions)', 'Docker', 'Automated tests (Jest, Playwright)', 'HTTP integration tests', 'Monorepo (Turborepo)', 'Monitoring (Google Cloud logs and alerts)', 'AI-assisted coding (Claude)'],
+        items: ['CI/CD (GitHub Actions)', 'Docker', 'Automated tests (Jest, Playwright)', 'HTTP integration tests', 'Monorepo (Turborepo)', 'Monitoring (Google Cloud logs and alerts)', 'AI-assisted coding'],
       },
       {
         id: 'studied',
