@@ -245,7 +245,7 @@ export default {
   },
   projects: {
     title: 'Early study projects',
-    intro: 'What I built while learning, in 2021 and 2022. They show where I started, not how I work today. The interfaces are mostly in Portuguese.',
+    intro: 'What I built while learning, in 2021 and 2022. They show where I started, not how I work today. The store is in Portuguese.',
     items: [
       {
         id: 'ecommerce',
@@ -259,10 +259,10 @@ export default {
       {
         id: 'expenses',
         name: 'Expense tracker',
-        tech: 'React, Context API, custom hooks',
-        text: 'Set a planned amount for each category, add expenses and see what is left for the month.',
-        imageAlt: 'Expense tracker showing planned, remaining and spent totals above two budget categories',
-        liveUrl: 'https://controle-financeiro-taupe.vercel.app/',
+        tech: 'React, Context API, Vite',
+        text: 'Set a planned amount for each category, add expenses and see what is left for the month. Redone in 2026 with history, a dark theme and tests. The link opens with sample data.',
+        imageAlt: 'Expense tracker with the amount left for the month above a colored bar split by category',
+        liveUrl: 'https://controle-financeiro-taupe.vercel.app/?exemplo&lang=en',
         codeUrl: 'https://github.com/rodrigo-brasil/controle-financeiro',
       },
       {

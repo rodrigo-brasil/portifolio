@@ -259,10 +259,10 @@ export default {
       {
         id: 'expenses',
         name: 'Controle de despesas',
-        tech: 'React, Context API, hooks customizados',
-        text: 'Você define um valor planejado por categoria, lança as despesas e vê quanto sobra no mês.',
-        imageAlt: 'Controle de despesas com saldo planejado, saldo restante e total gasto acima de duas categorias',
-        liveUrl: 'https://controle-financeiro-taupe.vercel.app/',
+        tech: 'React, Context API, Vite',
+        text: 'Você define um valor planejado por categoria, lança as despesas e vê quanto sobra no mês. Refeito em 2026 com histórico, tema escuro e testes. O link abre com dados de exemplo.',
+        imageAlt: 'Controle de despesas com o valor que sobra no mês acima de uma barra colorida dividida por categoria',
+        liveUrl: 'https://controle-financeiro-taupe.vercel.app/?exemplo&lang=pt',
         codeUrl: 'https://github.com/rodrigo-brasil/controle-financeiro',
       },
       {

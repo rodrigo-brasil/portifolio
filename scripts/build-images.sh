@@ -31,9 +31,10 @@ screenshot() {
 }
 
 screenshot ecommerce ecommerce.png 1369x821+0+0
-screenshot expenses financas.jpg 1151x691+104+72 # starts below the browser chrome
 
-# The game was redone in 2026, so its screenshot is in the tree, already 5:3.
+# These two were redone in 2026, so their screenshots are in the tree, already 5:3.
 for width in 180 360; do
-  convert src/assets/campo-minado.webp -resize "${width}x$((width * 3 / 5))!" -strip -quality 80 "$out/minesweeper-$width.webp"
+  size="${width}x$((width * 3 / 5))!"
+  convert src/assets/campo-minado.webp -resize "$size" -strip -quality 80 "$out/minesweeper-$width.webp"
+  convert src/assets/controle-despesas.webp -resize "$size" -strip -quality 80 "$out/expenses-$width.webp"
 done
