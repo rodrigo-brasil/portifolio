@@ -1,68 +1,98 @@
 @font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Public Sans';
-  src: url('../assets/fonts/public-sans-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Geist';
+  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 
-/* System fonts resized to the metrics of the web fonts, so the swap does not move the text. */
+/* Arial resized to the metrics of Geist, so the font swap does not move the text. */
 @font-face {
-  font-family: 'Barlow fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
-  size-adjust: 82.4%;
-  ascent-override: 121.4%;
-  descent-override: 24.3%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Public Sans fallback';
+  font-family: 'Geist fallback';
   src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
-  size-adjust: 103.8%;
-  ascent-override: 91.6%;
-  descent-override: 21.7%;
+  size-adjust: 101.8%;
+  ascent-override: 98.7%;
+  descent-override: 29%;
   line-gap-override: 0%;
 }
 
 :root {
   color-scheme: light dark;
 
-  --paper: #f4f6f6;
-  --sheet: #ffffff;
-  --ink: #14191c;
-  --muted: #4e5a60;
-  --rule: #c3cbce; /* decoration only */
-  --line: #14191c; /* decoration only: the single-line diagram */
-  --control: #7a878d; /* input borders */
-  --accent: #0a6640;
-  --on-accent: #ffffff;
-  --error: #b3261e;
-  --earth-yellow: #e9b800; /* decoration only */
+  --canvas: #f3f1ec;
+  --ink: #1f1e1c;
+  --muted: #65645f;
+  --control: #868681;
+  --field: #faf6ed;
+  --error: #a3271c;
+}
 
-  --heading: 'Barlow Semi Condensed', 'Barlow fallback', sans-serif;
-  --body: 'Public Sans', 'Public Sans fallback', sans-serif;
+[class*='tone-'] {
+  --field: #faf6ed;
+  --control: #6e6a61;
+  --error: #a3271c;
+}
+
+/* A tone sets its surface together with the text colours that are legible on it. */
+.tone-cream {
+  --surface: #faf6ed;
+  --ink: #1f1e1c;
+  --muted: #6b6a65;
+}
+.tone-stone {
+  --surface: #dad6cd;
+  --ink: #1f1e1c;
+  --muted: #565149;
+}
+.tone-slate {
+  --surface: #6b6f76;
+  --ink: #ffffff;
+  --muted: #ffffff;
+}
+.tone-graphite {
+  --surface: #1f1e1c;
+  --ink: #f8f7f3;
+  --muted: #bfbdb9;
+  --field: #3b3a36;
+  --control: #868681;
+  --error: #ffb4a8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12171a;
-    --sheet: #191f23;
-    --ink: #e8ecec;
-    --muted: #a3afb4;
-    --rule: #364147;
-    --line: #a3afb4;
-    --control: #73818a;
-    --accent: #6fcb98;
-    --on-accent: #12171a;
-    --error: #ff9a8f;
+    --canvas: #1f1e1c;
+    --ink: #f3f1ec;
+    --muted: #a8a6a2;
+    --field: #252420;
+    --error: #ffb4a8;
   }
+  [class*='tone-'] {
+    --field: #252420;
+    --control: #89867d;
+    --error: #ffb4a8;
+  }
+  .tone-cream {
+    --surface: #282723;
+    --ink: #f3f1ec;
+    --muted: #bfbdb9;
+  }
+  .tone-stone {
+    --surface: #3b3a36;
+    --ink: #f3f1ec;
+    --muted: #c1bdb4;
+  }
+  .tone-slate {
+    --surface: #4e5259;
+    --ink: #ffffff;
+    --muted: #e7ebf3;
+  }
+  .tone-graphite {
+    --surface: #11100f;
+  }
+}
+
+[class*='tone-'] {
+  background: var(--surface);
+  color: var(--ink);
 }
 
 *,
@@ -70,7 +100,6 @@
 *::after {
   box-sizing: border-box;
 }
-
 * {
   margin: 0;
   padding: 0;
@@ -82,9 +111,12 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--canvas);
   color: var(--ink);
-  font: 400 1rem/1.6 var(--body);
+  font:
+    400 1rem/1.55 'Geist',
+    'Geist fallback',
+    sans-serif;
   overflow-wrap: break-word;
 }
 
@@ -92,21 +124,18 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--heading);
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-
 p {
-  max-width: 68ch;
+  max-width: 62ch;
   text-wrap: pretty;
 }
-
 ul {
   list-style: none;
 }
-
 img {
   display: block;
   max-width: 100%;
@@ -114,21 +143,20 @@ img {
 }
 
 a {
-  padding-block: 3px; /* target height of at least 24px */
-  color: var(--accent);
+  padding-block: 3px;
+  color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
-
 a:hover {
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
+  border-radius: 4px;
 }
-
 main:focus {
   outline: none;
 }
@@ -142,8 +170,204 @@ main:focus {
   white-space: nowrap;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: #1f1e1c;
+  color: #f8f7f3;
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button--primary {
+  background: var(--ink);
+  color: var(--surface, var(--canvas));
+}
+.button:hover {
+  text-decoration: underline;
+}
+.button:disabled {
+  border-color: var(--control);
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 20px;
+  max-width: none;
+  color: var(--muted);
+}
+.inline-list li {
+  display: inline;
+}
+.inline-list li:not(:last-child)::after {
+  content: ', ';
+}
+
+.label,
+.facts dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* In columns, an entry without a date keeps its title level with the others */
 @media (min-width: 900px) {
-  body {
-    font-size: 1.0625rem;
+  .entries li:not(:has(.label)) {
+    padding-top: 1.36rem;
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.header__name strong {
+  font-weight: 500;
+  display: block;
+  line-height: 1.3;
+}
+.header__name span {
+  color: var(--muted);
+}
+.header__nav {
+  order: 1;
+  width: 100%;
+}
+.header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 4vw, 20px);
+}
+.header__nav a,
+.header__lang,
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header__nav a {
+  text-decoration: none;
+}
+.header__nav a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 900px) {
+  .header {
+    column-gap: 32px;
+  }
+  .header__name strong {
+    display: inline;
+    margin-right: 0.35em;
+  }
+  .header__nav {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+  }
+  .header__nav ul {
+    column-gap: 28px;
+  }
+}
+
+.contact__links {
+  display: flex;
+  gap: 24px;
+}
+.footer {
+  align-items: baseline;
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 20px;
+}
+.form h3 {
+  font-size: 1.75rem;
+}
+.form__status:empty {
+  display: none;
+}
+.form__problem,
+.field__error {
+  color: var(--error);
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+.field textarea {
+  resize: vertical;
+}
+.field [aria-invalid] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+.field :focus-visible {
+  outline-offset: 1px;
+  border-radius: 12px;
+}
+.field__error {
+  margin-top: 6px;
+}
+.form .button {
+  justify-self: start;
+}
+@media (min-width: 600px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form > * {
+    grid-column: 1 / -1;
+  }
+  .form > .field--name,
+  .form > .field--email {
+    grid-column: auto;
   }
 }

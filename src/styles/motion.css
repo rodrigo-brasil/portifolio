@@ -1,0 +1,107 @@
+/* Only transforms and opacity move, and every element rests where site.css puts it.
+   Without support for an animation, or with reduced motion, the page is simply still. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The idea of the page in one movement: a single surface comes apart into three layers */
+  .layer--web {
+    animation: settle 1.1s cubic-bezier(0.22, 0.8, 0.2, 1) 0.15s backwards;
+    --from: 31%, -26%;
+  }
+  .layer--mobile {
+    animation: settle 1.25s cubic-bezier(0.22, 0.8, 0.2, 1) 0.15s backwards;
+    --from: -42%, -44%;
+  }
+  .layer--web > *,
+  .layer--mobile > * {
+    animation: appear 0.45s ease-out 0.6s backwards;
+  }
+
+  /* A work area is pulled up from the row, like a sheet from a file */
+  @media (min-width: 1200px) {
+    .area {
+      transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.2, 1);
+    }
+    .area:is(:hover, :focus-within) {
+      transform: translateY(-14px);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 14px 0 var(--step);
+    }
+  }
+
+  .button {
+    transition: transform 0.18s ease-out;
+  }
+  .button:not(:disabled):is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  .button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  /* Overlapping surfaces shift a little against each other with the scroll */
+  @supports (animation-timeline: view()) {
+    .layers {
+      view-timeline: --layers;
+    }
+    .layer--web,
+    .layer--mobile {
+      animation-name: settle, drift;
+      animation-duration: 1.1s, auto;
+      animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1), linear;
+      animation-delay: 0.15s, 0s;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, --layers;
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+    }
+    .layer--web {
+      --drift: -20px;
+    }
+    .layer--mobile {
+      --drift: -56px;
+    }
+
+    .side__body,
+    .photo,
+    .contact__form {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      --distance: 36px;
+    }
+
+    /* The pile of sheets opens as it enters */
+    .skills {
+      view-timeline: --pile;
+    }
+    .skills > div {
+      animation: arrive linear both;
+      animation-timeline: --pile;
+      animation-range: entry 0% entry 90%;
+      --distance: calc((var(--sheet) - 1) * -16px);
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translate(var(--from));
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 var(--drift);
+  }
+}
+@keyframes arrive {
+  from {
+    translate: 0 var(--distance);
+  }
+}

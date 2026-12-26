@@ -59,6 +59,9 @@ The generated files are committed, so a normal build does not need these tools.
 | `npm run cv` | `public/rodrigo-brasil-cv.pdf` and `public/rodrigo-brasil-cv-pt.pdf` | Playwright with Chromium |
 | `npm run og` | Social images and raster icons in `public/` | Playwright with Chromium |
 | `npm run images` | Photo and screenshots in `src/assets/img/` | ImageMagick and the full git history |
+| `npm run images -- photo` | Only the photo | ImageMagick |
+
+To change the photo, replace `src/assets/photo.jpg`, set `photo_crop` at the top of `scripts/build-images.sh` and run `npm run images -- photo`.
 
 Playwright is not a project dependency. Install it globally with `npm i -g playwright` and `npx playwright install chromium`, and set `NODE_PATH` to the output of `npm root -g` if Node does not find it.
 
@@ -72,6 +75,10 @@ npm run test:e2e  # browser tests, needs Playwright
 
 The browser tests intercept every request to EmailJS, so they never send an email.
 
-## Fonts
+## Design
 
-Barlow Semi Condensed and Public Sans, both under the SIL Open Font License. The licence files sit next to the fonts.
+Four neutral tones (Paper, Stone, Slate and Graphite) in light and dark, following the system setting. The colours are in `src/styles/base.css` and the layout is in `src/styles/site.css`. All movement is in `src/styles/motion.css`: transforms and opacity only, and none of it with reduced motion.
+
+## Font
+
+Geist, under the SIL Open Font License. The licence file sits next to the font files, in `src/assets/fonts/` and `cv/fonts/`.

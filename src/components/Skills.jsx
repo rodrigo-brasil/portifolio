@@ -3,7 +3,7 @@ import Section from './Section.jsx';
 export default function Skills({ content }) {
   return (
     <Section id="skills" title={content.title}>
-      <dl className="section__body table">
+      <dl className="skills">
         {content.groups.map((group) => (
           <div key={group.id}>
             <dt>{group.name}</dt>

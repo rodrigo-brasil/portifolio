@@ -19,6 +19,8 @@ const LIMITS = {
   'hero.lead': 240,
   'hero.cvCta': 22,
   'hero.emailCta': 22,
+  'hero.availability': 60,
+  'hero.layers.*.title': 12,
   'hero.facts.rows.*.term': 16,
   'hero.facts.rows.*.value': 60,
   'work.main.summary': 320,

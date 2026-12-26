@@ -1,16 +1,16 @@
 @font-face {
-  font-family: 'Barlow Semi Condensed';
-  src: url('fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
+  font-family: 'Geist';
+  src: url('fonts/geist-latin-300-normal.woff2') format('woff2');
+  font-weight: 300;
 }
 @font-face {
-  font-family: 'Public Sans';
-  src: url('fonts/public-sans-latin-400-normal.woff2') format('woff2');
+  font-family: 'Geist';
+  src: url('fonts/geist-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
 }
 @font-face {
-  font-family: 'Public Sans';
-  src: url('fonts/public-sans-latin-600-normal.woff2') format('woff2');
+  font-family: 'Geist';
+  src: url('fonts/geist-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
 }
 @page {
@@ -23,20 +23,18 @@
   padding: 0;
 }
 body {
-  font: 400 9.2pt/1.4 'Public Sans', sans-serif;
-  color: #14191c;
+  font: 400 9.2pt/1.4 'Geist', sans-serif;
+  color: #1f1e1c;
 }
 a {
-  color: #0a6640;
-  text-decoration: none;
-}
-h1,
-h2 {
-  font-family: 'Barlow Semi Condensed', sans-serif;
-  font-weight: 600;
+  color: inherit;
+  text-decoration: underline 0.5pt #a5a198;
+  text-underline-offset: 1.5pt;
 }
 h1 {
-  font-size: 25pt;
+  font-size: 27pt;
+  font-weight: 300;
+  letter-spacing: -0.035em;
   line-height: 1.05;
 }
 .role {
@@ -45,15 +43,16 @@ h1 {
 }
 .contact {
   margin-top: 2mm;
-  color: #4e5a60;
+  color: #565149;
 }
 h2 {
-  font-size: 12.5pt;
+  font-size: 13pt;
+  font-weight: 300;
+  letter-spacing: -0.02em;
   line-height: 1.2;
-  color: #0a6640;
   margin-top: 3.8mm;
   padding-bottom: 0.8mm;
-  border-bottom: 0.75pt solid #c3cbce;
+  border-bottom: 0.75pt solid #c1bdb4;
   margin-bottom: 1.8mm;
 }
 h3 {
@@ -71,7 +70,7 @@ h3 span {
 }
 .date {
   flex: none;
-  color: #4e5a60;
+  color: #565149;
   font-variant-numeric: tabular-nums;
 }
 article + article {
@@ -88,7 +87,7 @@ li + li {
   margin-top: 0.4mm;
 }
 li::marker {
-  color: #0a6640;
+  color: #89867d;
 }
 .skills p + p {
   margin-top: 0.6mm;

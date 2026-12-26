@@ -161,6 +161,20 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
         assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
       }));
 
+    test('motion: the first screen settles, and every surface ends visible and in place', () =>
+      withPage({ path }, async (page) => {
+        const still = await page.evaluate(async () => {
+          const timed = document.getAnimations().filter((animation) => animation.timeline === document.timeline);
+          await Promise.all(timed.map((animation) => animation.finished));
+          scrollTo(0, document.documentElement.scrollHeight);
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          return [...document.querySelectorAll('.layer > *, .side__body, .skills > div, .photo, .contact__form')]
+            .map((element) => getComputedStyle(element))
+            .every(({ opacity, translate }) => opacity === '1' && ['none', '0px'].includes(translate));
+        });
+        assert.ok(still);
+      }));
+
     test('the menu goes to the sections, and the language link to the other page', () =>
       withPage({ path }, async (page) => {
         for (const { href, label } of content.header.nav) {

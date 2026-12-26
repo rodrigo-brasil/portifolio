@@ -57,7 +57,9 @@ export default function ContactForm({ content }) {
   function handleChange({ target: { name, value } }) {
     setValues((current) => ({ ...current, [name]: value }));
     // Only fields that already show an error are checked while typing.
-    setErrors((current) => (current[name] ? { ...current, [name]: errorOf(name, value) } : current));
+    setErrors((current) =>
+      current[name] ? { ...current, [name]: errorOf(name, value) } : current,
+    );
   }
 
   async function handleSubmit(event) {

@@ -4,23 +4,18 @@ import Section from './Section.jsx';
 function Entry({ title, org, place, period, text, link }) {
   return (
     <li>
-      {period && <p className="entries__period">{period}</p>}
-      <div className="entries__body">
-        <h4>{title}</h4>
-        <p className="meta">
-          <span>{org}</span>
-          {place && <span>{place}</span>}
+      {period && <p className="label">{period}</p>}
+      <h4>{title}</h4>
+      <p className="entries__org">{[org, place].filter(Boolean).join(' · ')}</p>
+      {text && <p>{text}</p>}
+      {link && (
+        <p>
+          <a href={link.href}>
+            {link.label}
+            <span className="visually-hidden">: {title}</span>
+          </a>
         </p>
-        {text && <p>{text}</p>}
-        {link && (
-          <p>
-            <a href={link.href}>
-              {link.label}
-              <span className="visually-hidden">: {title}</span>
-            </a>
-          </p>
-        )}
-      </div>
+      )}
     </li>
   );
 }
@@ -30,25 +25,25 @@ export default function Background({ content }) {
     content;
   return (
     <Section id="background" title={title}>
-      <div className="section__body">
-        <div className="bio">
-          <div>
-            {paragraphs.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
-          <img {...photo} alt={photoAlt} loading="lazy" decoding="async" />
-        </div>
-
+      <div className="history">
         <h3>{experienceTitle}</h3>
-        <ul className="entries table">
+        <ul className="entries entries--jobs">
           {experience.map(({ id, role, ...item }) => (
             <Entry key={id} title={role} {...item} />
           ))}
         </ul>
-
+      </div>
+      <div className="about">
+        <img className="photo" {...photo} alt={photoAlt} loading="lazy" decoding="async" />
+        <div className="bio tone-stone">
+          {paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+      </div>
+      <div className="history">
         <h3>{educationTitle}</h3>
-        <ul className="entries table">
+        <ul className="entries">
           {education.map(({ id, ...item }) => (
             <Entry key={id} {...item} />
           ))}

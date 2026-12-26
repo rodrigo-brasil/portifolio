@@ -10,13 +10,13 @@ export const meta = {
     ogLocale: 'en_US',
     title: 'Rodrigo Brasil | Full Stack Developer, React and Node.js',
     description:
-      'Full stack developer in Brasília, Brazil (UTC-3). I work on the DonorElevate web app, mobile app and API with TypeScript, React and Node.js.',
+      'Full stack developer in Brasília: React, Node.js and TypeScript for web, mobile and APIs. Open to jobs in Brazil and remote roles abroad.',
     ogTitle: 'Rodrigo Brasil, Full Stack Developer',
     ogDescription:
-      'I work on one product across web, mobile and API with TypeScript, React, React Native and Node.js. Based in Brasília, Brazil (UTC-3).',
+      'React, Node.js, TypeScript and React Native for web, mobile and APIs. Based in Brasília, open to jobs in Brazil and remote roles abroad.',
     ogImage: '/og.png',
     ogImageAlt:
-      'Rodrigo Brasil, Full Stack Developer. TypeScript, React, React Native, Node.js. Brasília, Brazil, UTC-3.',
+      'Rodrigo Brasil, Full Stack Developer. React, Node.js, TypeScript, Next.js, React Native. Brasília, Brazil, UTC-3. Beside it, three surfaces: API, web app and mobile app.',
   },
   pt: {
     path: '/pt/',
@@ -24,13 +24,13 @@ export const meta = {
     ogLocale: 'pt_BR',
     title: 'Rodrigo Brasil | Desenvolvedor Full Stack, React e Node.js',
     description:
-      'Desenvolvedor full stack em Brasília (UTC-3). Trabalho no app web, no app mobile e na API da DonorElevate com TypeScript, React e Node.js.',
+      'Desenvolvedor full stack em Brasília: React, Node.js e TypeScript para web, mobile e APIs. Disponível para vagas no Brasil e remotas no exterior.',
     ogTitle: 'Rodrigo Brasil, Desenvolvedor Full Stack',
     ogDescription:
-      'Trabalho em um mesmo produto na web, no mobile e na API com TypeScript, React, React Native e Node.js. Moro em Brasília (UTC-3).',
+      'React, Node.js, TypeScript e React Native para web, mobile e APIs. Moro em Brasília, disponível para vagas no Brasil e remotas no exterior.',
     ogImage: '/og-pt.png',
     ogImageAlt:
-      'Rodrigo Brasil, Desenvolvedor Full Stack. TypeScript, React, React Native, Node.js. Brasília, Brasil, UTC-3.',
+      'Rodrigo Brasil, Desenvolvedor Full Stack. React, Node.js, TypeScript, Next.js, React Native. Brasília, Brasil, UTC-3. Ao lado, três superfícies: API, app web e app mobile.',
   },
 };
 
