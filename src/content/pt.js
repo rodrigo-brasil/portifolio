@@ -53,7 +53,7 @@ export default {
         {
           id: 'api',
           title: 'API',
-          text: 'Participei da reconstrução em Node.js. Hoje usa Express e TypeScript, com MongoDB, Zod e serviços do Google Cloud, como Cloud Run e Pub/Sub.',
+          text: 'Participei da reconstrução em Node.js. Hoje usa Express, TypeScript, MongoDB e Zod, com Cloud Run, Pub/Sub, filas no Cloud Tasks e agendamentos no Cloud Scheduler, no Google Cloud.',
         },
         {
           id: 'mobile',
@@ -122,7 +122,7 @@ export default {
       ],
       stackLabel: 'Stack',
       stack: ['TypeScript', 'Node.js', 'Medusa v2', 'PostgreSQL', 'Next.js', 'Tailwind CSS', 'React', 'Vite'],
-      note: 'É um projeto privado de cliente, por isso não há link. Ainda não está em produção: pagamento, frete e nota fiscal rodam em modo demo.',
+      note: 'É um projeto privado de cliente, por isso não há link.',
     },
   },
   skills: {
@@ -146,6 +146,7 @@ export default {
           'Google Cloud Run',
           'Pub/Sub',
           'Cloud Tasks',
+          'Cloud Scheduler',
           'Cloud Storage',
           'Firebase',
           'Twilio',

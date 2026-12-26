@@ -53,7 +53,7 @@ export default {
         {
           id: 'api',
           title: 'API',
-          text: 'I helped rebuild it in Node.js. It runs on Express and TypeScript, with MongoDB, Zod and Google Cloud services such as Cloud Run and Pub/Sub.',
+          text: 'I helped rebuild it in Node.js. It uses Express, TypeScript, MongoDB and Zod, with Cloud Run, Pub/Sub, Cloud Tasks queues and Cloud Scheduler on Google Cloud.',
         },
         {
           id: 'mobile',
@@ -122,7 +122,7 @@ export default {
       ],
       stackLabel: 'Stack',
       stack: ['TypeScript', 'Node.js', 'Medusa v2', 'PostgreSQL', 'Next.js', 'Tailwind CSS', 'React', 'Vite'],
-      note: 'Private client work, so there is no link. It is not in production yet: payments, shipping and tax invoices run in demo mode.',
+      note: 'Private client work, so there is no link.',
     },
   },
   skills: {
@@ -146,6 +146,7 @@ export default {
           'Google Cloud Run',
           'Pub/Sub',
           'Cloud Tasks',
+          'Cloud Scheduler',
           'Cloud Storage',
           'Firebase',
           'Twilio',
