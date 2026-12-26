@@ -400,6 +400,9 @@ body {
   font-size: 1.125rem;
 }
 .entries__org {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -596,7 +599,7 @@ body {
   }
   .facts {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr 1.4fr 1.1fr 1.6fr;
+    grid-template-columns: 1.4fr 1.1fr 1.6fr;
     margin-top: 20px;
     font-size: 0.9375rem;
   }

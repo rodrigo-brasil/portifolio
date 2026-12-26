@@ -31,7 +31,6 @@ export default {
     facts: {
       label: 'Key facts',
       rows: [
-        { term: 'Role', value: 'Full stack developer' },
         { term: 'Currently', value: 'DonorElevate (US), remote since 2022', href: links.donorElevate },
         { term: 'Location', value: 'Brasília, Brazil (UTC-3)' },
         { term: 'Main stack', value: 'React, Node.js, TypeScript, Next.js, React Native' },
@@ -117,7 +116,7 @@ export default {
         {
           id: 'performance',
           title: 'Performance',
-          text: 'I cut round trips to the server and React re-renders, and serve images at the right size, so that screens load and respond faster.',
+          text: 'I cut round trips to the server and React re-renders, and serve images at the right size.',
         },
       ],
     },
@@ -245,7 +244,7 @@ export default {
   },
   projects: {
     title: 'Early study projects',
-    intro: 'What I built while learning, in 2021 and 2022. They show where I started, not how I work today. The store is in Portuguese.',
+    intro: 'What I built while learning, in 2021 and 2022. I redid two of them in 2026. The store is in Portuguese.',
     items: [
       {
         id: 'ecommerce',
@@ -286,7 +285,6 @@ export default {
     githubLabel: 'GitHub',
     direct: {
       title: 'Talk to me',
-      text: 'WhatsApp opens with a message already started. Just finish it.',
       whatsapp: 'Message me on WhatsApp',
       whatsappMessage: 'Hi Rodrigo! I saw your portfolio and I would like to talk about ',
       email: 'Email me',

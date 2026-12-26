@@ -6,7 +6,9 @@ function Entry({ title, org, place, period, text, link }) {
     <li>
       {period && <p className="label">{period}</p>}
       <h4>{title}</h4>
-      <p className="entries__org">{[org, place].filter(Boolean).join(' · ')}</p>
+      <p className="entries__org">
+        <span>{org}</span> {place && <span>{place}</span>}
+      </p>
       {text && <p>{text}</p>}
       {link && (
         <p>

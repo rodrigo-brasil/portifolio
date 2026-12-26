@@ -31,7 +31,6 @@ export default {
     facts: {
       label: 'Resumo',
       rows: [
-        { term: 'Cargo', value: 'Desenvolvedor full stack' },
         { term: 'Hoje', value: 'DonorElevate (EUA), remoto desde 2022', href: links.donorElevate },
         { term: 'Onde', value: 'Brasília, Brasil (UTC-3)' },
         { term: 'Stack principal', value: 'React, Node.js, TypeScript, Next.js, React Native' },
@@ -117,7 +116,7 @@ export default {
         {
           id: 'performance',
           title: 'Performance',
-          text: 'Reduzo chamadas ao servidor e re-renders no React e entrego imagens no tamanho certo, para as telas carregarem e responderem mais rápido.',
+          text: 'Reduzo chamadas ao servidor e re-renders no React e entrego imagens no tamanho certo.',
         },
       ],
     },
@@ -245,7 +244,7 @@ export default {
   },
   projects: {
     title: 'Primeiros projetos de estudo',
-    intro: 'O que fiz enquanto aprendia a programar, em 2021 e 2022. Mostram de onde parti, não como trabalho hoje.',
+    intro: 'O que fiz enquanto aprendia a programar, em 2021 e 2022. Refiz dois deles em 2026.',
     items: [
       {
         id: 'ecommerce',
@@ -286,7 +285,6 @@ export default {
     githubLabel: 'GitHub',
     direct: {
       title: 'Fale comigo',
-      text: 'O WhatsApp já abre com uma mensagem pronta. É só completar.',
       whatsapp: 'Chamar no WhatsApp',
       whatsappMessage: 'Oi, Rodrigo! Vi seu portfólio e quero falar sobre ',
       email: 'Enviar e-mail',

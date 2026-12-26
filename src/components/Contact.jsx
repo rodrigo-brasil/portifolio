@@ -21,7 +21,6 @@ export default function Contact({ content }) {
       </div>
       <div className="contact__direct tone-cream raised raised--high">
         <h3>{direct.title}</h3>
-        <p>{direct.text}</p>
         <a
           className="button button--primary"
           href={`https://wa.me/${links.whatsapp}?text=${encodeURIComponent(direct.whatsappMessage)}`}

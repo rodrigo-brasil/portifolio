@@ -47,7 +47,6 @@ const LIMITS = {
   'projects.items.*.text': 150,
   'projects.items.*.imageAlt': 100,
   'contact.text': 200,
-  'contact.direct.text': 80,
   'contact.direct.whatsapp': 24,
   'contact.direct.email': 20,
 };
