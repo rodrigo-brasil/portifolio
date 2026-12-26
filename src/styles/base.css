@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  src: url('../assets/fonts/public-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* System fonts resized to the metrics of the web fonts, so the swap does not move the text. */
+@font-face {
+  font-family: 'Barlow fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 82.4%;
+  ascent-override: 121.4%;
+  descent-override: 24.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 103.8%;
+  ascent-override: 91.6%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f4f6f6;
+  --sheet: #ffffff;
+  --ink: #14191c;
+  --muted: #4e5a60;
+  --rule: #c3cbce; /* decoration only */
+  --line: #14191c; /* decoration only: the single-line diagram */
+  --control: #7a878d; /* input borders */
+  --accent: #0a6640;
+  --on-accent: #ffffff;
+  --error: #b3261e;
+  --earth-yellow: #e9b800; /* decoration only */
+
+  --heading: 'Barlow Semi Condensed', 'Barlow fallback', sans-serif;
+  --body: 'Public Sans', 'Public Sans fallback', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12171a;
+    --sheet: #191f23;
+    --ink: #e8ecec;
+    --muted: #a3afb4;
+    --rule: #364147;
+    --line: #a3afb4;
+    --control: #73818a;
+    --accent: #6fcb98;
+    --on-accent: #12171a;
+    --error: #ff9a8f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  padding-block: 3px; /* target height of at least 24px */
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
