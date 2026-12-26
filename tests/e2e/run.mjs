@@ -175,6 +175,40 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
         assert.ok(still);
       }));
 
+    test('case diagram: has a text version, plays once when seen, and is still with reduced motion', async () => {
+      for (const reducedMotion of ['no-preference', 'reduce']) {
+        await withPage({ path, reducedMotion }, async (page) => {
+          const { flow } = content.work.main.caseStudy;
+          const diagram = page.getByRole('img', { name: flow.description });
+          await diagram.scrollIntoViewIfNeeded();
+          await diagram.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+          await page.waitForSelector('.flow--play');
+          const result = await diagram.evaluate(async (element) => {
+            const animations = element.getAnimations({ subtree: true });
+            const once = animations.every((animation) => animation.effect.getTiming().iterations === 1);
+            animations.forEach((animation) => animation.finish());
+            const hidden = [...element.querySelectorAll('.flow__message')].every(
+              (message) => getComputedStyle(message).opacity === '0',
+            );
+            return { count: animations.length, once, hidden };
+          });
+          assert.deepEqual(result, { count: reducedMotion === 'reduce' ? 0 : 4, once: true, hidden: true });
+        });
+      }
+    });
+
+    test('the layers follow the mouse, and stay still with reduced motion', async () => {
+      for (const reducedMotion of ['no-preference', 'reduce']) {
+        await withPage({ path, reducedMotion }, async (page) => {
+          const turn = () => page.locator('.layers__scene').evaluate((scene) => scene.style.getPropertyValue('--x'));
+          await page.mouse.move(40, 300);
+          await page.mouse.move(60, 320);
+          await page.waitForTimeout(100);
+          assert.equal((await turn()) !== '', reducedMotion !== 'reduce');
+        });
+      }
+    });
+
     test('the menu goes to the sections, and the language link to the other page', () =>
       withPage({ path }, async (page) => {
         for (const { href, label } of content.header.nav) {

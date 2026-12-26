@@ -35,7 +35,7 @@ export default function Background({ content }) {
       </div>
       <div className="about">
         <img className="photo" {...photo} alt={photoAlt} loading="lazy" decoding="async" />
-        <div className="bio tone-stone">
+        <div className="bio tone-stone raised">
           {paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}

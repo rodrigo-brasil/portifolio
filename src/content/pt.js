@@ -21,7 +21,7 @@ export default {
     lead: 'Mantenho e desenvolvo a DonorElevate, uma plataforma de relacionamento com doadores: app web em React e Next.js, app iOS em React Native e APIs REST em Node.js. Trabalho remoto do Brasil para essa empresa dos EUA desde abril de 2022.',
     cvCta: 'Baixar currículo (PDF)',
     emailCta: 'Enviar e-mail',
-    availability: 'Disponível para vagas no Brasil e remotas no exterior',
+    availability: 'Disponível para vagas no Brasil (remotas, híbridas ou presenciais) e remotas no exterior',
     // The drawing beside the title: a few core tools for each layer.
     layers: [
       { id: 'api', title: 'API', items: ['Node.js', 'Express', 'APIs REST', 'MongoDB'] },
@@ -49,6 +49,43 @@ export default {
       urlLabel: 'donorelevate.com',
       summary:
         'A DonorElevate ajuda ONGs e departamentos esportivos de universidades dos EUA a manter contato com doadores por SMS, e-mail e vídeo. Atuo em todo o produto: app web, app iOS e API. Entrei no front-end e me tornei full stack quando refizemos a API em Node.js.',
+      caseStudy: {
+        title: 'Envio em massa sem estourar o limite dos provedores',
+        problemTitle: 'O problema',
+        problem:
+          'Várias organizações enviam campanhas ao mesmo tempo, e cada provedor de SMS e e-mail tem o próprio limite de envio. Quando um envio grande passava do limite, o provedor recusava mensagens, e elas ficavam como falha.',
+        flow: {
+          description:
+            'Diagrama: campanhas de várias organizações são divididas em lotes, reservam capacidade em um limite compartilhado e seguem para o provedor. Uma mensagem recusada por limite volta para a fila e é enviada depois.',
+          stages: [
+            { id: 'campaigns', title: 'Campanhas' },
+            { id: 'batches', title: 'Lotes' },
+            { id: 'limit', title: 'Limite' },
+            { id: 'provider', title: 'Provedor' },
+          ],
+          retry: 'Volta para a fila',
+        },
+        stepsTitle: 'O que eu fiz',
+        steps: [
+          {
+            title: 'Lotes no horário certo',
+            text: 'A campanha pode ser dividida em lotes, que só abrem sozinhos dentro do horário de envio.',
+          },
+          {
+            title: 'Um limite compartilhado',
+            text: 'Antes de enviar SMS, cada campanha reserva capacidade em um controle único por provedor. Assim, envios simultâneos de várias organizações respeitam o mesmo limite.',
+          },
+          {
+            title: 'Nova tentativa sem duplicar',
+            text: 'Se o provedor de SMS recusa por limite, o sistema tenta de novo e, se preciso, devolve a mensagem para a fila e continua depois. Se não há certeza de que ela foi recusada, não reenvia, para ninguém receber duas vezes.',
+          },
+        ],
+        resultTitle: 'O que mudou',
+        result:
+          'Uma recusa por limite deixou de virar falha definitiva na hora: a mensagem espera a vez e o envio continua.',
+        toolsTitle: 'Ferramentas',
+        tools: ['Node.js', 'MongoDB', 'Cloud Tasks', 'Twilio', 'Bandwidth', 'SendGrid'],
+      },
       areasTitle: 'No que eu trabalho',
       areas: [
         {
@@ -59,7 +96,7 @@ export default {
         {
           id: 'api',
           title: 'API, filas e agendamentos',
-          text: 'Desenvolvo APIs REST em Node.js, Express e MongoDB, com filas no Cloud Tasks, mensageria no Pub/Sub e tarefas agendadas no Cloud Scheduler, tudo no Google Cloud.',
+          text: 'Desenvolvo APIs REST em Node.js, Express e MongoDB, com filas, Pub/Sub e tarefas agendadas. Acompanho erros em produção por logs, alertas e métricas do Google Cloud.',
         },
         {
           id: 'mobile',
@@ -70,7 +107,7 @@ export default {
         {
           id: 'messaging',
           title: 'Mensagens e webhooks',
-          text: 'Campanhas de SMS e e-mail com Twilio e SendGrid, enviadas em lotes, com webhooks que registram entregas, aberturas e cliques. Também rascunho com IA e transcrição de mídia.',
+          text: 'Campanhas de SMS e e-mail com Twilio e SendGrid, com webhooks que registram entregas, aberturas e cliques. Também rascunho com IA e transcrição de mídia.',
         },
         {
           id: 'integrations',
@@ -133,7 +170,7 @@ export default {
       {
         id: 'quality',
         name: 'Testes e entrega',
-        items: ['CI/CD (GitHub Actions)', 'Docker', 'Testes automatizados (Jest, Playwright)', 'Testes de integração HTTP', 'Monorepo (Turborepo)'],
+        items: ['CI/CD (GitHub Actions)', 'Docker', 'Testes automatizados (Jest, Playwright)', 'Testes de integração HTTP', 'Monorepo (Turborepo)', 'Monitoramento (logs e alertas no Google Cloud)', 'Programação com IA (Claude)'],
       },
       {
         id: 'studied',
@@ -243,7 +280,7 @@ export default {
   },
   contact: {
     title: 'Contato',
-    text: 'Se você tem uma vaga no Brasil, uma vaga remota no exterior ou uma pergunta sobre o meu trabalho, mande um e-mail ou use o formulário. Estou em Brasília, UTC-3.',
+    text: 'Se você tem uma vaga no Brasil (CLT ou PJ), uma vaga remota no exterior ou uma pergunta sobre o meu trabalho, mande um e-mail ou use o formulário. Prefiro trabalho remoto. Estou em Brasília, UTC-3.',
     linksLabel: 'Links de contato',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',

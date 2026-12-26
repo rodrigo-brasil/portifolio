@@ -77,7 +77,11 @@ The browser tests intercept every request to EmailJS, so they never send an emai
 
 ## Design
 
-Four neutral tones (Paper, Stone, Slate and Graphite) in light and dark, following the system setting. The colours are in `src/styles/base.css` and the layout is in `src/styles/site.css`. All movement is in `src/styles/motion.css`: transforms and opacity only, and none of it with reduced motion.
+Four neutral tones (Paper, Stone, Slate and Graphite) in light and dark, following the system setting. The colours are in `src/styles/base.css` and the layout is in `src/styles/site.css`.
+
+The page is built as solid layers under one light, from the top left. `src/styles/depth.css` holds the elevation: `.raised` and `.raised--high` for panels, `.slab` for the thick blocks, the 3D scene at the top and the diagram of the case study. The drawings are CSS and illustrative, not product screens.
+
+Movement is in `src/styles/motion.css`: mostly transforms and opacity, and none of it with reduced motion. Two small scripts help it: `Layers.jsx` turns the scene towards the mouse, and `CaseStudy.jsx` plays the diagram once when it is seen.
 
 ## Font
 

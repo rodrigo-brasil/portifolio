@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles/base.css';
 import './styles/site.css';
+import './styles/depth.css';
 import './styles/motion.css';
 
 const isPortuguese = /^\/pt(\/|$)/.test(window.location.pathname);

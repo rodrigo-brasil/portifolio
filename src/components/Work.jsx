@@ -1,3 +1,4 @@
+import CaseStudy from './CaseStudy.jsx';
 import Section from './Section.jsx';
 
 export default function Work({ content }) {
@@ -15,7 +16,8 @@ export default function Work({ content }) {
           </p>
         </header>
         <p className="product__summary">{main.summary}</p>
-        <h4 className="label product__areas-title">{main.areasTitle}</h4>
+        <CaseStudy content={main.caseStudy} />
+        <h4 className="product__areas-title">{main.areasTitle}</h4>
         <dl className="areas">
           {main.areas.map((area) => (
             <div key={area.id} className={`area area--${area.id}`}>
@@ -33,7 +35,7 @@ export default function Work({ content }) {
         </dl>
       </article>
 
-      <article className="side tone-slate">
+      <article className="side tone-slate raised">
         <header className="side__head">
           <p className="meta">
             <span>{side.status}</span>
@@ -42,7 +44,7 @@ export default function Work({ content }) {
           <h3>{side.name}</h3>
           <p className="side__summary">{side.summary}</p>
         </header>
-        <div className="side__body tone-stone">
+        <div className="side__body tone-stone raised raised--high">
           <ul className="points">
             {side.points.map((point) => (
               <li key={point.title}>

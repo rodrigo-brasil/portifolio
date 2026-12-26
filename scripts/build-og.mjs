@@ -34,27 +34,32 @@ try {
   process.exit(1);
 }
 
-// The same three surfaces as the top of the page: the API behind the web and mobile apps.
-function cardHtml(lang, font) {
+// The same three slabs as the top of the page, with the styles of the page.
+const TONES = { api: ['graphite', 'lane', 5], web: ['stone', 'row', 5], mobile: ['slate', 'bubble', 4] };
+const slab = ({ id, title }) => {
+  const [tone, piece, count] = TONES[id];
+  return `<div class="layer layer--${id} slab tone-${tone}"><p>${title}</p>
+    <div class="layer__drawing">${`<i class="${piece}"></i>`.repeat(count)}</div></div>`;
+};
+
+function cardHtml(lang, font, styles) {
   const { role, rows } = card[lang];
-  return `<!DOCTYPE html><html lang="${meta[lang].htmlLang}"><meta charset="utf-8"><style>
+  return `<!DOCTYPE html><html lang="${meta[lang].htmlLang}"><meta charset="utf-8"><style>${styles}
     @font-face { font-family: Geist; src: url(data:font/woff2;base64,${font}); font-weight: 100 900; }
-    * { box-sizing: border-box; margin: 0; }
-    body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #F3F1EC; color: #1F1E1C; font: 300 32px/1.25 Geist; letter-spacing: -0.03em; }
-    h1, h2, dl, div.plane { position: absolute; }
-    h1 { left: 64px; top: 64px; font-size: 104px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; }
-    h2 { left: 68px; top: 296px; font-size: 40px; font-weight: 300; }
-    dl { left: 68px; width: 500px; bottom: 60px; font-size: 27px; font-weight: 400; letter-spacing: -0.02em; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(#F8F6F1, #E3DFD6 55%, #C9C3B6); }
+    h1, h2, dl { position: absolute; left: 64px; font-weight: 300; }
+    h1 { top: 64px; font-size: 104px; line-height: 1; letter-spacing: -0.05em; }
+    h2 { left: 68px; top: 298px; font-size: 35px; letter-spacing: -0.03em; }
+    dl { left: 68px; bottom: 60px; width: 420px; font-size: 26px; font-weight: 400; line-height: 1.25; letter-spacing: -0.02em; }
     dd { text-wrap: balance; }
-    dt { margin-top: 18px; color: #65645F; font-size: 22px; letter-spacing: 0; }
-    .plane { padding: 26px 30px; border-radius: 30px; font-size: 40px; line-height: 1.05; }
-    .api { left: 700px; top: 64px; width: 436px; height: 452px; background: #1F1E1C; color: #F8F7F3; }
-    .web { left: 612px; top: 196px; width: 384px; height: 272px; background: #DAD6CD; }
-    .mobile { left: 908px; top: 262px; width: 186px; height: 304px; background: #6B6F76; color: #FFF; }
+    dt { margin-top: 18px; font-size: 21px; letter-spacing: 0; }
+    .layers { position: absolute; left: 470px; top: 28px; width: 710px; }
+    .layer--api .layer__drawing { top: 12cqi; }
   </style>
   <h1>Rodrigo<br>Brasil</h1><h2>${role}</h2>
   <dl>${rows.map(([term, value]) => `<dt>${term}</dt><dd>${value}</dd>`).join('')}</dl>
-  ${content[lang].hero.layers.map(({ id, title }) => `<div class="plane ${id}">${title}</div>`).join('')}</html>`;
+  <div class="layers"><div class="layers__space"><div class="layers__scene">
+    ${content[lang].hero.layers.map(slab).join('')}</div></div></div></html>`;
 }
 
 const iconHtml = (svg, size) =>
@@ -94,8 +99,11 @@ try {
   };
 
   const font = (await readFile(new URL('src/assets/fonts/geist-latin-wght-normal.woff2', ROOT))).toString('base64');
+  const sheets = ['base', 'depth'].map((name) => readFile(new URL(`src/styles/${name}.css`, ROOT), 'utf8'));
+  // The font of the page is embedded instead of linked.
+  const styles = (await Promise.all(sheets)).join('').replace(/@font-face \{[^}]*\}/g, '');
   for (const lang of Object.keys(card)) {
-    await save(meta[lang].ogImage.slice(1), await shoot(cardHtml(lang, font), 1200, 630));
+    await save(meta[lang].ogImage.slice(1), await shoot(cardHtml(lang, font, styles), 1200, 630));
   }
 
   const icon = await readFile(new URL('public/favicon.svg', ROOT), 'utf8');

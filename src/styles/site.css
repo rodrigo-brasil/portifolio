@@ -1,24 +1,33 @@
-/* One surface behind the other, as the title says: the overlap returns in every section. */
+/* The page is a series of rooms with their own light: paper, a dark one for the case, slate, paper, dark. */
 
 :root {
   --radius: 22px;
   --edge: clamp(20px, 4vw, 56px);
+  --gutter: max(var(--edge), 50% - 644px);
+}
+body {
+  overflow-x: clip;
 }
 .header,
 .hero,
 .section,
 .footer {
-  width: 100%;
-  max-width: 1400px;
-  margin-inline: auto;
-  padding-inline: var(--edge);
+  padding-inline: var(--gutter);
 }
 .header {
+  position: relative;
+  z-index: 1;
   padding-block: 12px;
 }
 
 .hero {
-  padding-top: 36px;
+  padding-block: 36px 40px;
+  clip-path: inset(-80px 0 0);
+  background: linear-gradient(var(--light), #e3dfd6 55%, #c9c3b6);
+}
+.hero__text,
+.facts {
+  position: relative;
 }
 .hero h1 {
   font-size: clamp(2.5rem, 4.3vw, 4.25rem);
@@ -32,55 +41,20 @@
   margin-top: 28px;
 }
 .hero__availability {
-  margin-top: 16px;
+  max-width: 44ch;
+  margin-top: 24px;
   font-weight: 500;
+  text-wrap: balance;
 }
-
-/* The three share one grid cell, so the drawing grows with its longest list */
 .layers {
-  display: grid;
-  min-height: 340px;
-  margin-top: 40px;
+  margin-top: 36px;
 }
-.layer {
-  grid-area: 1 / 1;
-  padding: 20px 22px;
-  border-radius: var(--radius);
-}
-.layer p {
-  font-size: 1.5rem;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.layer ul {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.layer--api {
-  margin-left: 14%;
-}
-.layer--web {
-  width: 72%;
-  margin: 112px 0 48px;
-}
-.layer--web ul {
-  max-width: 66%;
-}
-.layer--mobile {
-  place-self: end;
-  width: 41%;
-  min-height: 196px;
-  margin: 0 7% -24px 0;
-}
-
 .facts {
+  --muted: #35322c;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: 16px 24px;
-  margin-top: 56px;
+  margin-top: 44px;
 }
 .facts dd {
   line-height: 1.4;
@@ -88,7 +62,8 @@
 }
 
 .section {
-  padding-top: 88px;
+  background: var(--canvas);
+  padding-block: 72px;
 }
 .section > h2 {
   margin-bottom: 24px;
@@ -97,6 +72,20 @@
   line-height: 1;
 }
 
+#work {
+  padding-inline: 0;
+}
+#work > h2,
+.side {
+  margin-inline: var(--gutter);
+}
+.product {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+}
+.product > * {
+  grid-column: 2;
+}
 .product h3 {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   letter-spacing: -0.035em;
@@ -109,64 +98,141 @@
   font-size: 1.1875rem;
   line-height: 1.5;
 }
-.product__areas-title {
-  margin-top: 40px;
+
+/* The lead item of the work: a dark room of its own */
+.product > .case {
+  grid-column: 1 / -1;
+}
+.case,
+.contact {
+  --shade: 0 0 0;
+}
+.case {
+  --band: #1b1a18;
+  display: grid;
+  gap: 28px;
+  margin-top: 56px;
+  padding: 56px var(--gutter) 60px;
+  background: linear-gradient(#2a2825, var(--band) 30% 70%, #100f0e);
+  box-shadow:
+    inset 0 14px 22px -12px rgb(0 0 0 / 0.7),
+    inset 0 -1px 0 #4b4740;
+}
+.case h4 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.case h5 {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.case h5.case__steps-title {
+  margin-bottom: -20px;
+}
+.case__steps {
+  display: grid;
+  gap: 20px 40px;
+  list-style: none;
+}
+.case h6 {
+  margin-bottom: 4px;
+  font-size: 1.3125rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.case__steps p {
+  color: #dad6cd;
+}
+.case__result > p {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
-/* The six areas are tall columns, from light to dark */
+/* The areas are secondary: one board of six keys, from light to dark */
+.product__areas-title {
+  margin-top: 56px;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
 .areas {
-  margin-top: 14px;
-}
-.area:first-child {
-  border-radius: var(--radius) var(--radius) 0 0;
-}
-.area:last-child {
-  border-radius: 0 0 var(--radius) var(--radius);
+  margin-top: 16px;
+  border-radius: 18px;
+  box-shadow:
+    0 7px 0 #7d796e,
+    0 10px 5px rgb(var(--shade) / 0.3),
+    0 24px 30px -10px rgb(var(--shade) / 0.35);
 }
 .area {
   overflow-wrap: anywhere;
-  padding: 20px 22px 24px;
-  background: var(--step);
+  padding: 18px 20px 20px;
+  background: linear-gradient(150deg, var(--lit), var(--step) 60%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 1px 0 0 rgb(255 255 255 / 0.2);
   color: #1f1e1c;
 }
+.area:first-child {
+  border-radius: 18px 18px 0 0;
+}
+.area:last-child {
+  border-radius: 0 0 18px 18px;
+}
 .area:nth-child(1) {
+  --lit: #fbf8f1;
   --step: #efebe2;
 }
 .area:nth-child(2) {
+  --lit: #e9e5dc;
   --step: #dad6cd;
 }
 .area:nth-child(3) {
+  --lit: #d3cfc6;
   --step: #c1bdb4;
 }
 .area:nth-child(n + 4) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 1px 0 0 rgb(255 255 255 / 0.12);
   color: #f8f7f3;
 }
 .area:nth-child(4) {
+  --lit: #67625a;
   --step: #565149;
 }
 .area:nth-child(5) {
+  --lit: #514c44;
   --step: #3e3a33;
 }
 .area:nth-child(6) {
+  --lit: #3b372f;
   --step: #27241d;
 }
 .areas dt {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 300;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   line-height: 1.15;
 }
 .areas dd {
-  margin-top: 10px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 .area__link {
   display: block;
   width: fit-content;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .side {
-  margin-top: 72px;
+  margin-top: 88px;
   border-radius: var(--radius);
 }
 .side__head {
@@ -200,15 +266,23 @@
   color: var(--muted);
 }
 
-/* The stack is a pile of sheets, from the daily tools (dark) to the study projects (light) */
+/* The stack is a pile of boards, from the daily tools (dark) to the study projects (light) */
+#skills {
+  background: linear-gradient(172deg, #dfe3eb, #b3b8c2);
+}
 .skills > div {
   position: relative;
   display: grid;
   gap: 4px 32px;
-  margin-top: -22px;
-  padding: 22px 22px 44px;
+  margin-top: -16px;
+  padding: 20px 22px 38px;
   border-radius: var(--radius);
-  background: var(--step);
+  background: linear-gradient(150deg, var(--lit), var(--step) 40%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.38),
+    0 7px 0 var(--under),
+    0 10px 6px rgb(33 36 43 / 0.35),
+    0 22px 28px -6px rgb(33 36 43 / 0.42);
   color: #ffffff;
 }
 .skills > :first-child {
@@ -219,30 +293,47 @@
 }
 .skills > :nth-child(1) {
   --sheet: 1;
-  --step: #373a41;
+  --lit: #474b53;
+  --step: #31343a;
+  --under: #14161a;
 }
 .skills > :nth-child(2) {
   --sheet: 2;
-  --step: #4e5259;
+  --lit: #5c6067;
+  --step: #484c53;
+  --under: #24272c;
 }
 .skills > :nth-child(3) {
   --sheet: 3;
-  --step: #6b6f76;
+  --lit: #71757c;
+  --step: #62666d;
+  --under: #373a41;
 }
 .skills > :nth-child(n + 4) {
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 7px 0 var(--under),
+    0 10px 6px rgb(33 36 43 / 0.35),
+    0 22px 28px -6px rgb(33 36 43 / 0.42);
   color: #21242b;
 }
 .skills > :nth-child(4) {
   --sheet: 4;
+  --lit: #cdd1d9;
   --step: #b9bdc6;
+  --under: #7b808a;
 }
 .skills > :nth-child(5) {
   --sheet: 5;
+  --lit: #e3e7ef;
   --step: #d3d7e0;
+  --under: #8d929c;
 }
 .skills > :nth-child(6) {
   --sheet: 6;
+  --lit: #f8faff;
   --step: #e7ebf3;
+  --under: #9da2ac;
 }
 .skills dt {
   font-size: 0.875rem;
@@ -255,11 +346,17 @@
   letter-spacing: -0.025em;
 }
 
-/* The photo stands behind the text */
+/* A print on a mount, under the board with the text */
 .photo {
-  width: 124px;
-  margin-left: 24px;
-  border-radius: var(--radius);
+  width: 132px;
+  margin-left: 20px;
+  border: 6px solid #fffdf8;
+  border-radius: 14px;
+  box-shadow:
+    0 5px 0 #a39c8c,
+    0 9px 6px rgb(var(--shade) / 0.3),
+    0 24px 34px -6px rgb(var(--shade) / 0.45);
+  rotate: -3deg;
 }
 .bio {
   position: relative;
@@ -307,6 +404,10 @@
   margin-bottom: 6px;
 }
 
+#projects {
+  background: linear-gradient(172deg, #e6e2da, #d3cec3);
+  --muted: #4b4740;
+}
 #projects > h2 {
   margin-bottom: 14px;
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
@@ -326,6 +427,10 @@
 .projects img {
   order: -1;
   border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(var(--shade) / 0.18),
+    0 4px 0 1px #a39c8c,
+    0 14px 18px -4px rgb(var(--shade) / 0.4);
 }
 .projects h3 {
   font-size: 1.25rem;
@@ -342,10 +447,7 @@
 }
 
 .contact {
-  width: calc(100% - var(--edge) * 2);
-  margin-top: 104px;
-  padding: 32px 24px 0;
-  border-radius: var(--radius);
+  background: linear-gradient(172deg, #35332e, #191816 60%);
 }
 .contact__email {
   margin-top: 20px;
@@ -359,24 +461,24 @@
 }
 .contact__form {
   position: relative;
-  margin-top: 32px;
+  margin-top: 28px;
   padding: 26px 22px;
   border-radius: var(--radius);
-  transform: translateY(40px);
-  margin-inline: -12px;
 }
 .footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 24px;
-  padding-block: 80px 32px;
+  padding-block: 20px 32px;
+  background: #191816;
   color: var(--muted);
 }
 
 /* Phones: tighter, so that the page stays short */
 @media (max-width: 599px) {
-  .area dd,
+  .case__steps p,
+  .case__problem p,
   .points p,
   .side__summary,
   .bio,
@@ -385,7 +487,7 @@
     line-height: 1.5;
   }
   .hero {
-    padding-top: 24px;
+    padding-block: 24px 32px;
   }
   .hero__lead {
     margin-top: 18px;
@@ -397,24 +499,31 @@
     padding-inline: 18px;
   }
   .layers {
-    min-height: 316px;
-    margin-top: 32px;
+    margin: 20px -8px 0;
   }
   .section {
-    padding-top: 60px;
+    padding-block: 48px;
   }
   .product__summary,
   .entries--jobs > :first-child {
     font-size: 1.0625rem;
   }
+  .case {
+    gap: 22px;
+    margin-top: 36px;
+    padding-block: 40px 44px;
+  }
+  .case h5.case__steps-title {
+    margin-bottom: -14px;
+  }
+  .case__steps {
+    gap: 16px;
+  }
   .product__areas-title {
-    margin-top: 28px;
+    margin-top: 40px;
   }
   .area {
-    padding: 16px 20px 18px;
-  }
-  .area dd {
-    margin-top: 6px;
+    padding: 14px 18px 16px;
   }
   .side {
     margin-top: 48px;
@@ -451,10 +560,6 @@
   .projects {
     gap: 22px;
   }
-  .contact {
-    margin-top: 60px;
-    padding-top: 28px;
-  }
   .contact__form {
     margin-top: 16px;
   }
@@ -476,61 +581,54 @@
   .hero {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    column-gap: 56px;
-    padding-top: 28px;
+    column-gap: 40px;
+    padding-block: 12px 44px;
   }
   .hero__text {
     align-self: center;
   }
   .layers {
-    min-height: clamp(460px, 68vh, 620px);
     margin: 0;
-  }
-  .layer {
-    padding: 26px 30px;
-  }
-  .layer p {
-    font-size: 2.25rem;
-  }
-  .layer ul {
-    font-size: 1rem;
-  }
-  .layer--api {
-    margin: 0 0 48px 22%;
-  }
-  .layer--web {
-    width: 70%;
-    margin: 140px 0 84px;
-  }
-  .layer--web ul {
-    max-width: 84%;
-  }
-  .layer--mobile {
-    width: 33%;
-    min-height: 62%;
-    margin: 0 6% 0 0;
   }
   .facts {
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1.4fr 1.1fr 1.6fr;
-    margin-top: 32px;
+    margin-top: 20px;
     font-size: 0.9375rem;
   }
 
   .section {
-    padding-top: 160px;
+    padding-block: 128px;
   }
   .product {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    column-gap: 56px;
+    grid-template-columns: var(--gutter) 5fr 7fr var(--gutter);
   }
-  .product__summary {
+  .product > * {
+    grid-column: 2 / 4;
+  }
+  .product > .product__head {
+    grid-column: 2;
+  }
+  .product > .product__summary {
+    grid-column: 3;
     margin: 0;
   }
-  .product__areas-title,
-  .areas {
+  .case {
+    grid-template-columns: 7fr 5fr;
+    gap: 40px 64px;
+    margin-top: 88px;
+    padding-block: 96px 100px;
+  }
+  .case > .flow,
+  .case__steps-title,
+  .case__steps {
     grid-column: 1 / -1;
+  }
+  .case__steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .product__areas-title {
+    margin-top: 96px;
   }
   .side {
     display: grid;
@@ -557,16 +655,12 @@
   .points {
     grid-template-columns: 1fr 1fr;
   }
-  #skills {
-    padding-top: 208px;
-  }
-
   .skills > div {
     grid-template-columns: 200px 1fr;
     align-items: baseline;
     margin-left: calc((var(--sheet) - 1) * 24px);
-    padding: 26px 44px 50px;
-    margin-top: -24px;
+    padding: 24px 44px 44px;
+    margin-top: -20px;
   }
   .skills > :last-child {
     padding-bottom: 28px;
@@ -595,7 +689,7 @@
   .bio {
     columns: 2;
     column-gap: 48px;
-    margin: 48px 0 -32px -32px;
+    margin: 56px 0 -28px -36px;
     padding: 36px 40px;
   }
   .bio p {
@@ -635,9 +729,6 @@
     display: grid;
     grid-template-columns: 5fr 6fr;
     column-gap: 48px;
-    margin-top: 160px;
-    max-width: 1288px;
-    padding: 48px 48px 0;
   }
   .contact > h2,
   .contact__intro {
@@ -651,80 +742,135 @@
     grid-row: 1 / 3;
     margin: 0;
     padding: 40px 44px;
-    transform: translateY(56px);
-  }
-  .footer {
-    padding-top: 112px;
   }
 }
 
-/* Six columns need room for the longest Portuguese words */
-@media (min-width: 1200px) {
+/* Three columns of areas need room for the longest Portuguese words */
+@media (min-width: 900px) {
   .areas {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
   .area {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 480px;
-    padding: 22px 18px 24px 20px;
+    padding: 22px 26px 26px;
   }
-  .area:first-child {
-    border-radius: var(--radius) 0 0 var(--radius);
+  .area:nth-child(1) {
+    border-radius: 18px 0 0;
   }
-  .area:last-child {
-    border-radius: 0 var(--radius) var(--radius) 0;
+  .area:nth-child(3) {
+    border-radius: 0 18px 0 0;
   }
-  .areas dd {
-    font-size: 0.9375rem;
-    line-height: 1.5;
+  .area:nth-child(4) {
+    border-radius: 0 0 0 18px;
+  }
+  .area:nth-child(6) {
+    border-radius: 0 0 18px;
   }
 }
 
 @media (prefers-color-scheme: dark) {
+  .hero {
+    background: linear-gradient(var(--light), #171614 50%, #0c0b0b);
+  }
+  .facts,
+  #projects {
+    --muted: #aeaca7;
+  }
+  .case {
+    --band: #0f0e0d;
+    background: linear-gradient(#171614, var(--band) 30% 80%, #0b0a0a);
+  }
   .area.area {
     color: #f8f7f3;
   }
+  .areas {
+    box-shadow:
+      0 7px 0 #24211c,
+      0 10px 5px rgb(0 0 0 / 0.6),
+      0 24px 30px -6px rgb(0 0 0 / 0.6);
+  }
+  .area:nth-child(n) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      inset 1px 0 0 rgb(255 255 255 / 0.1);
+  }
   .area:nth-child(1) {
-    --step: #6e6a61;
+    --lit: #6e6a61;
+    --step: #656158;
   }
   .area:nth-child(2) {
-    --step: #5f5b52;
+    --lit: #656158;
+    --step: #5a564e;
   }
   .area:nth-child(3) {
-    --step: #504c44;
+    --lit: #5a564e;
+    --step: #4e4a43;
   }
   .area:nth-child(4) {
-    --step: #423f38;
+    --lit: #504c44;
+    --step: #454139;
   }
   .area:nth-child(5) {
-    --step: #343129;
+    --lit: #454139;
+    --step: #3a362f;
   }
   .area:nth-child(6) {
-    --step: #27241d;
+    --lit: #3a362f;
+    --step: #2f2c26;
   }
 
-  .skills > :nth-child(n + 4) {
+  #skills {
+    background: linear-gradient(172deg, #24262b, #15171a);
+  }
+  .skills > :nth-child(n) {
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.3),
+      0 7px 0 var(--under),
+      0 22px 28px -4px rgb(0 0 0 / 0.65);
     color: #ffffff;
+    --under: #1b1d21;
   }
   .skills > :nth-child(1) {
-    --step: #6b6f76;
+    --lit: #363a41;
+    --step: #2c2f35;
   }
   .skills > :nth-child(2) {
-    --step: #5c6067;
-  }
-  .skills > :nth-child(3) {
-    --step: #4e5259;
-  }
-  .skills > :nth-child(4) {
-    --step: #42464d;
-  }
-  .skills > :nth-child(5) {
+    --lit: #42464d;
     --step: #373a41;
   }
+  .skills > :nth-child(3) {
+    --lit: #4e5259;
+    --step: #42464d;
+  }
+  .skills > :nth-child(4) {
+    --lit: #5a5e65;
+    --step: #4e5259;
+  }
+  .skills > :nth-child(5) {
+    --lit: #666a71;
+    --step: #5a5e65;
+  }
   .skills > :nth-child(6) {
-    --step: #2c2f36;
+    --lit: #70747b;
+    --step: #666a71;
+  }
+
+  .photo {
+    border-color: #dad6cd;
+  }
+  .photo,
+  .projects img {
+    box-shadow:
+      0 5px 0 #89867d,
+      0 24px 34px -6px rgb(0 0 0 / 0.7);
+  }
+  #projects {
+    background: linear-gradient(172deg, #2a2825, #201e1c);
+  }
+  .contact {
+    background: linear-gradient(172deg, #1f1e1b, #0f0e0d 60%);
+  }
+  .footer {
+    background: #0f0e0d;
   }
 }

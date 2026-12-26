@@ -33,6 +33,11 @@ for (const [content, file] of [[en, 'index.html'], [pt, 'pt/index.html']]) {
     assert.equal(html.match(/<h1[ >]/g).length, 1);
     const expected = [
       content.hero.title,
+      content.work.main.caseStudy.title,
+      content.work.main.caseStudy.problem,
+      content.work.main.caseStudy.flow.description,
+      ...content.work.main.caseStudy.steps.flatMap(({ title, text }) => [title, text]),
+      content.work.main.caseStudy.result,
       ...content.work.main.areas.flatMap(({ title, text }) => [title, text]),
       content.work.side.status,
       content.work.side.note,

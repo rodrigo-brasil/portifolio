@@ -1,0 +1,431 @@
+/* Depth: how surfaces catch the light, how thick they are and what they throw a shadow on.
+   Three heights are enough: the ground, .raised and .raised--high. */
+
+.raised,
+.slab {
+  background: linear-gradient(150deg, var(--high), var(--surface) 45%, var(--low));
+}
+
+/* A board on the page, seen from the front: the lower edge shows its thickness */
+.raised {
+  --thick: 9px;
+  box-shadow:
+    inset 0 1.5px 0 var(--rim),
+    inset 1.5px 0 0 -0.5px var(--rim),
+    0 var(--thick) 0 var(--side),
+    0 calc(var(--thick) + 3px) 5px rgb(var(--shade) / 0.35),
+    0 calc(var(--thick) + 22px) 36px -8px rgb(var(--shade) / 0.38);
+}
+.raised--high {
+  --thick: 12px;
+  box-shadow:
+    inset 0 1.5px 0 var(--rim),
+    inset 1.5px 0 0 -0.5px var(--rim),
+    0 var(--thick) 0 var(--side),
+    0 calc(var(--thick) + 4px) 8px rgb(var(--shade) / 0.4),
+    10px calc(var(--thick) + 34px) 56px -6px rgb(var(--shade) / 0.5);
+}
+
+/* The same board turned in space: its lower and right sides are visible. --t is a tenth of the thickness. */
+.slab {
+  --extrude:
+    calc(var(--t) * 1) calc(var(--t) * 0.8) 0 var(--side),
+    calc(var(--t) * 2) calc(var(--t) * 1.6) 0 var(--side),
+    calc(var(--t) * 3) calc(var(--t) * 2.4) 0 var(--side),
+    calc(var(--t) * 4) calc(var(--t) * 3.2) 0 var(--side),
+    calc(var(--t) * 5) calc(var(--t) * 4) 0 var(--side),
+    calc(var(--t) * 6) calc(var(--t) * 4.8) 0 var(--side),
+    calc(var(--t) * 7) calc(var(--t) * 5.6) 0 var(--side),
+    calc(var(--t) * 8) calc(var(--t) * 6.4) 0 var(--side),
+    calc(var(--t) * 9) calc(var(--t) * 7.2) 0 var(--side),
+    calc(var(--t) * 10) calc(var(--t) * 8) 0 var(--side);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--rim),
+    var(--extrude),
+    calc(var(--t) * 14) calc(var(--t) * 16) calc(var(--t) * 12) rgb(var(--shade) / 0.42),
+    calc(var(--t) * 30) calc(var(--t) * 34) calc(var(--t) * 40) rgb(var(--shade) / 0.3);
+}
+
+/* The hero: three slabs, one above the other. Everything is measured in cqi, so it scales as one drawing. */
+.layers {
+  container-type: inline-size;
+}
+.layers__space {
+  height: 80cqi;
+  perspective: 190cqi;
+  perspective-origin: 40% 40%;
+}
+.layers__scene {
+  --x: 0;
+  --y: 0;
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(20deg - var(--y) * 6deg)) rotateY(calc(-27deg + var(--x) * 9deg))
+    rotateZ(5deg);
+}
+.layer {
+  --t: 0.32cqi;
+  position: absolute;
+  padding: 3.6cqi 4cqi;
+  border-radius: 3.4cqi;
+  transform-style: preserve-3d;
+}
+.layer > p {
+  font-size: clamp(1.25rem, 5cqi, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.layer--mobile > p {
+  font-size: clamp(1.0625rem, 3.5cqi, 1.5625rem);
+}
+.layer > ul {
+  margin-top: 0.4em;
+  color: var(--muted);
+  font-size: clamp(0.75rem, 2.1cqi, 0.9375rem);
+  line-height: 1.45;
+}
+.layer--api {
+  inset: 2cqi 6cqi 11cqi 22cqi;
+}
+.layer--web {
+  left: 1cqi;
+  top: 28cqi;
+  width: 56cqi;
+  height: 41cqi;
+  transform: translateZ(14cqi);
+}
+.layer--mobile {
+  right: 12cqi;
+  top: 36cqi;
+  width: 22cqi;
+  height: 39cqi;
+  padding: 3cqi 2.2cqi;
+  border-radius: 3.8cqi;
+  transform: translateZ(27cqi);
+}
+.layer__drawing {
+  position: absolute;
+}
+
+/* Drawn on the slabs: queues of requests, a table with a chosen row, a conversation */
+.layer__drawing i {
+  display: block;
+}
+.layer--api .layer__drawing {
+  inset: 14cqi 3.4cqi 3cqi 4cqi;
+  display: grid;
+  gap: 2.6cqi;
+  align-content: start;
+}
+.lane {
+  height: 4.4cqi;
+  border-radius: 2.2cqi;
+  background:
+    linear-gradient(90deg, #c1bdb4 0 5cqi, transparent 0) var(--at, 40cqi) center / 7cqi 1.5cqi
+      no-repeat,
+    linear-gradient(90deg, #82868f 0 5cqi, transparent 0) calc(var(--at, 40cqi) + 7cqi) center /
+      14cqi 1.5cqi no-repeat,
+    #0f0e0d;
+  box-shadow:
+    inset 0.3cqi 0.5cqi 0.8cqi #000000,
+    0 1px 0 #6e6a61;
+}
+.lane:nth-child(2) {
+  --at: 49cqi;
+}
+.lane:nth-child(3) {
+  --at: 45cqi;
+}
+.lane:nth-child(4) {
+  --at: 52cqi;
+}
+.lane:nth-child(5) {
+  --at: 43cqi;
+}
+.layer--web .layer__drawing {
+  inset: 16cqi 4cqi 3cqi;
+  display: grid;
+  gap: 1cqi;
+  align-content: start;
+  transform-style: preserve-3d;
+}
+.row {
+  height: 4cqi;
+  border-radius: 1.2cqi;
+  background:
+    radial-gradient(circle at 2.6cqi 50%, #6e6a61 1cqi, transparent 1.05cqi),
+    linear-gradient(#89867d, #89867d) 5.4cqi center / 11cqi 0.8cqi no-repeat,
+    linear-gradient(#a5a198, #a5a198) 21cqi center / var(--bar, 8cqi) 0.8cqi no-repeat,
+    rgb(255 255 255 / 0.28);
+}
+.row:nth-child(1) {
+  --bar: 12cqi;
+}
+.row:nth-child(3) {
+  --bar: 13cqi;
+  background-color: #fffdf8;
+  box-shadow:
+    0.2cqi 0.3cqi 0 #b5afa1,
+    0.4cqi 0.6cqi 0 #989181,
+    1.2cqi 2cqi 2.4cqi rgb(var(--shade) / 0.4);
+  transform: translateZ(3cqi);
+}
+.row:nth-child(4) {
+  --bar: 6cqi;
+}
+.layer--mobile .layer__drawing {
+  inset: auto 2cqi 3cqi;
+  display: grid;
+  gap: 1.2cqi;
+  transform-style: preserve-3d;
+}
+.bubble {
+  width: 72%;
+  height: 4.2cqi;
+  border-radius: 2cqi 2cqi 2cqi 0.5cqi;
+  background:
+    linear-gradient(#6e6a61, #6e6a61) 1.6cqi 1.5cqi / 60% 0.5cqi no-repeat,
+    linear-gradient(#89867d, #89867d) 1.6cqi 2.7cqi / 40% 0.5cqi no-repeat,
+    #faf6ed;
+  box-shadow:
+    0.2cqi 0.2cqi 0 #989181,
+    0.4cqi 0.4cqi 0 #989181,
+    1cqi 1.4cqi 1.8cqi rgb(0 0 0 / 0.4);
+  transform: translateZ(2.4cqi);
+}
+.bubble:nth-child(even) {
+  justify-self: end;
+  width: 62%;
+  border-radius: 2.2cqi 2.2cqi 0.5cqi 2.2cqi;
+  background-color: #b9bdc6;
+  transform: translateZ(4cqi);
+}
+
+/* On a phone the slabs are too small for the names of the tools, which the stack repeats anyway */
+@container (max-width: 480px) {
+  .layer > ul,
+  .bubble:first-child {
+    display: none;
+  }
+}
+
+/* The case: the same slabs in a row, small. One stage is a quarter of the width. */
+.flow {
+  container-type: inline-size;
+}
+.flow__space {
+  --height: 21cqi;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: 46px;
+  text-align: center;
+}
+.flow__drawing {
+  position: relative;
+  height: var(--height);
+  perspective: 60cqi;
+  transform-style: preserve-3d;
+}
+.flow__stage > p {
+  position: relative;
+  font-size: clamp(0.8125rem, 1.7cqi, 1.25rem);
+}
+.flow__stage {
+  position: relative;
+}
+/* The way to the next stage */
+.flow__stage:not(.flow__stage--provider)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--height) / 2 - 0.3cqi);
+  left: 50%;
+  width: 100%;
+  height: 0.9cqi;
+  border-radius: 1cqi;
+  background: linear-gradient(#3b3a36, #6e6a61);
+  box-shadow: 0 0.5cqi 0.6cqi rgb(0 0 0 / 0.6);
+}
+.plate {
+  --t: 0.13cqi;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14cqi;
+  height: 13cqi;
+  margin: -6.5cqi 0 0 -7cqi;
+  border-radius: 1.5cqi;
+  transform: rotateX(20deg) rotateY(-27deg) rotateZ(5deg)
+    translate3d(var(--dx, 0), var(--dy, 0), var(--dz, 0));
+}
+.flow b {
+  display: block;
+}
+.flow__stage--campaigns .plate {
+  width: 11cqi;
+  height: 10cqi;
+  margin: -5cqi 0 0 -5.5cqi;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(150deg, var(--high), var(--surface) 45%, var(--low));
+  background-position:
+    1.6cqi 1.8cqi,
+    1.6cqi 4.4cqi,
+    1.6cqi 5.8cqi,
+    0 0;
+  background-size:
+    2.4cqi 1.2cqi,
+    7cqi 0.4cqi,
+    5cqi 0.4cqi,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+.flow__stage--campaigns .plate:nth-child(1) {
+  --dx: 3cqi;
+  --dy: -4cqi;
+  --dz: -4cqi;
+}
+.flow__stage--campaigns .plate:nth-child(3) {
+  --dx: -3cqi;
+  --dy: 4cqi;
+  --dz: 4cqi;
+}
+.flow__stage--batches .plate {
+  display: flex;
+  gap: 0.8cqi;
+  align-items: center;
+  justify-content: center;
+  width: 14cqi;
+  height: 4.6cqi;
+  margin: -2.3cqi 0 0 -7cqi;
+}
+.flow__stage--batches b {
+  width: 3cqi;
+  height: 1.8cqi;
+  border-radius: 0.5cqi;
+  background: #89867d;
+}
+.flow__stage--batches .plate:nth-child(1) {
+  --dy: -5.6cqi;
+  filter: brightness(0.62);
+}
+.flow__stage--batches .plate:nth-child(2) {
+  --dy: 0cqi;
+  filter: brightness(0.8);
+}
+.flow__stage--batches .plate:nth-child(3) {
+  --dy: 5.6cqi;
+  --dz: 3cqi;
+}
+.flow__stage--batches .plate:nth-child(3) b {
+  background: #4e5259;
+}
+.flow__stage--limit .plate {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9cqi;
+  padding: 1.5cqi;
+  --dz: 2cqi;
+}
+.flow__stage--limit b {
+  border-radius: 0.6cqi;
+  background: #a5a198;
+  box-shadow: inset 0.15cqi 0.3cqi 0.4cqi rgb(0 0 0 / 0.5);
+}
+.flow__stage--limit b:nth-child(-n + 5) {
+  background: #62666d;
+  box-shadow:
+    inset 0 1px 0 #a9aeb7,
+    0.15cqi 0.2cqi 0 #32353a,
+    0.3cqi 0.5cqi 0.6cqi rgb(0 0 0 / 0.4);
+}
+.flow__stage--limit b:nth-child(3n + 2):nth-child(-n + 5) {
+  background: #b9b3a5;
+}
+.flow__stage--provider .plate {
+  --dz: 2cqi;
+}
+.flow__stage--provider b {
+  position: absolute;
+  left: 1.6cqi;
+  top: 2cqi;
+  width: 8cqi;
+  height: 3.8cqi;
+  border-radius: 1.6cqi 1.6cqi 1.6cqi 0.3cqi;
+  background: #faf6ed;
+  box-shadow:
+    0.15cqi 0.2cqi 0 #989181,
+    0.5cqi 0.7cqi 0.9cqi rgb(0 0 0 / 0.4);
+}
+.flow__stage--provider b + b {
+  left: 4.4cqi;
+  top: 7.2cqi;
+  border-radius: 1.6cqi 1.6cqi 0.3cqi 1.6cqi;
+  background: #b9bdc6;
+}
+/* The front card is nearer, so the group is moved to stand over its name */
+.flow__stage--campaigns .flow__drawing {
+  left: 1cqi;
+}
+/* From the provider back to the batches */
+.flow__retry {
+  position: absolute;
+  bottom: 12px;
+  left: 37.5%;
+  width: 50%;
+  max-width: none;
+  height: 26px;
+  border: 2px dashed #a5a198;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+}
+.flow__retry::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -6px;
+  width: 8px;
+  height: 8px;
+  border: solid #dad6cd;
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+.flow__retry span {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  padding-inline: 10px;
+  background: var(--band);
+  font-size: clamp(0.8125rem, 1.2cqi, 1rem);
+  line-height: 22px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.flow__message {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--height) / 2 - 0.9cqi);
+  left: -1.4cqi;
+  width: 2.8cqi;
+  height: 2cqi;
+  border-radius: 0.6cqi;
+  background: #faf6ed;
+  box-shadow: 0 0.3cqi 0 #989181;
+  opacity: 0;
+}
+.flow__message:nth-child(2) {
+  background: #a9aeb7;
+}
+@container (max-width: 480px) {
+  .flow__space {
+    --height: 27cqi;
+  }
+  .plate {
+    scale: 1.28;
+  }
+}

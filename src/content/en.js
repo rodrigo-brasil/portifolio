@@ -21,7 +21,7 @@ export default {
     lead: 'I maintain and develop DonorElevate, a donor engagement platform: a web app in React and Next.js, an iOS app in React Native and REST APIs in Node.js. I have worked remotely from Brazil for this US company since April 2022.',
     cvCta: 'Download CV (PDF)',
     emailCta: 'Email me',
-    availability: 'Open to jobs in Brazil and remote roles abroad',
+    availability: 'Open to jobs in Brazil (remote, hybrid or on-site) and remote roles abroad',
     // The drawing beside the title: a few core tools for each layer.
     layers: [
       { id: 'api', title: 'API', items: ['Node.js', 'Express', 'REST APIs', 'MongoDB'] },
@@ -49,6 +49,43 @@ export default {
       urlLabel: 'donorelevate.com',
       summary:
         'DonorElevate helps nonprofits and US college athletic departments stay in touch with donors by text, email and video. I work across the product: web app, iOS app and API. I joined on the front end and became full stack when we rebuilt the API in Node.js.',
+      caseStudy: {
+        title: 'Bulk messaging within provider rate limits',
+        problemTitle: 'The problem',
+        problem:
+          'Many organizations send campaigns at the same time, and each SMS and email provider has its own sending limit. When a large send went over it, the provider refused messages and they were marked as failed.',
+        flow: {
+          description:
+            'Diagram: campaigns from several organizations are split into batches, reserve capacity from one shared limit and go on to the provider. A message refused because of the limit returns to the queue and is sent later.',
+          stages: [
+            { id: 'campaigns', title: 'Campaigns' },
+            { id: 'batches', title: 'Batches' },
+            { id: 'limit', title: 'Limit' },
+            { id: 'provider', title: 'Provider' },
+          ],
+          retry: 'Back to the queue',
+        },
+        stepsTitle: 'What I did',
+        steps: [
+          {
+            title: 'Batches at the right time',
+            text: 'A campaign can be split into batches, which only open automatically within sending hours.',
+          },
+          {
+            title: 'One shared limit',
+            text: 'Before sending SMS, each campaign reserves capacity from a single control per provider, so simultaneous sends from different organizations respect the same limit.',
+          },
+          {
+            title: 'Retries without duplicates',
+            text: 'If the SMS provider refuses a message because of the limit, the system retries and, if needed, returns it to the queue and continues later. If it is not certain that the message was refused, it is not sent again, so nobody gets it twice.',
+          },
+        ],
+        resultTitle: 'What changed',
+        result:
+          'A rate limit refusal no longer becomes a permanent failure right away: the message waits its turn and the send continues.',
+        toolsTitle: 'Tools',
+        tools: ['Node.js', 'MongoDB', 'Cloud Tasks', 'Twilio', 'Bandwidth', 'SendGrid'],
+      },
       areasTitle: 'What I work on',
       areas: [
         {
@@ -59,7 +96,7 @@ export default {
         {
           id: 'api',
           title: 'API and background jobs',
-          text: 'I develop REST APIs in Node.js, Express and MongoDB, with queues in Cloud Tasks, messaging in Pub/Sub and scheduled jobs in Cloud Scheduler, on Google Cloud.',
+          text: 'I develop REST APIs in Node.js, Express and MongoDB, with queues, Pub/Sub and scheduled jobs. I follow production errors through Google Cloud logs, alerts and metrics.',
         },
         {
           id: 'mobile',
@@ -70,7 +107,7 @@ export default {
         {
           id: 'messaging',
           title: 'Messaging and webhooks',
-          text: 'SMS and email campaigns through Twilio and SendGrid, sent in batches, with webhooks that track delivery, opens and clicks. Also AI-assisted drafting and transcription.',
+          text: 'SMS and email campaigns through Twilio and SendGrid, with webhooks that track delivery, opens and clicks. Also AI-assisted drafting and transcription.',
         },
         {
           id: 'integrations',
@@ -133,7 +170,7 @@ export default {
       {
         id: 'quality',
         name: 'Testing and delivery',
-        items: ['CI/CD (GitHub Actions)', 'Docker', 'Automated tests (Jest, Playwright)', 'HTTP integration tests', 'Monorepo (Turborepo)'],
+        items: ['CI/CD (GitHub Actions)', 'Docker', 'Automated tests (Jest, Playwright)', 'HTTP integration tests', 'Monorepo (Turborepo)', 'Monitoring (Google Cloud logs and alerts)', 'AI-assisted coding (Claude)'],
       },
       {
         id: 'studied',

@@ -19,7 +19,7 @@ export default function Contact({ content }) {
           </li>
         </ul>
       </div>
-      <div className="contact__form tone-cream">
+      <div className="contact__form tone-cream raised raised--high">
         <ContactForm content={content.form} />
       </div>
     </Section>

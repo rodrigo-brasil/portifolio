@@ -1,55 +1,70 @@
-/* Only transforms and opacity move, and every element rests where site.css puts it.
+/* Only transforms and opacity move, and every element rests where the other files put it.
    Without support for an animation, or with reduced motion, the page is simply still. */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The idea of the page in one movement: a single surface comes apart into three layers */
-  .layer--web {
-    animation: settle 1.1s cubic-bezier(0.22, 0.8, 0.2, 1) 0.15s backwards;
-    --from: 31%, -26%;
+  /* The idea of the page in one movement: a flat drawing turns, and its three layers come apart */
+  .layers__scene {
+    animation: turn 1.5s cubic-bezier(0.22, 0.8, 0.2, 1) backwards;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
+  .layer--web,
   .layer--mobile {
-    animation: settle 1.25s cubic-bezier(0.22, 0.8, 0.2, 1) 0.15s backwards;
-    --from: -42%, -44%;
-  }
-  .layer--web > *,
-  .layer--mobile > * {
-    animation: appear 0.45s ease-out 0.6s backwards;
+    animation: lift 1.5s cubic-bezier(0.22, 0.8, 0.2, 1) 0.1s backwards;
   }
 
-  /* A work area is pulled up from the row, like a sheet from a file */
-  @media (min-width: 1200px) {
-    .area {
-      transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.2, 1);
-    }
-    .area:is(:hover, :focus-within) {
-      transform: translateY(-14px);
-      border-top-left-radius: 14px;
-      border-top-right-radius: 14px;
-      box-shadow: 0 14px 0 var(--step);
-    }
+  /* One pass of messages: three get through, the fourth is refused, waits in the queue and gets through */
+  .flow--play .flow__message {
+    animation: send 2.6s ease-in-out calc(var(--turn, 0) * 0.45s) both;
+  }
+  .flow__message:nth-child(2) {
+    --turn: 1;
+  }
+  .flow__message:nth-child(3) {
+    --turn: 2;
+  }
+  .flow--play .flow__message:nth-child(4) {
+    animation: send-again 5.6s ease-in-out 1.35s both;
   }
 
+  /* A key goes down when it is pressed */
   .button {
-    transition: transform 0.18s ease-out;
+    transition: transform 0.14s ease-out;
   }
-  .button:not(:disabled):is(:hover, :focus-visible) {
-    transform: translateY(-2px);
+  .button:not(:disabled):hover {
+    transform: translateY(-1px);
   }
   .button:not(:disabled):active {
-    transform: scale(0.98);
+    --key: 1px;
+    transform: translateY(4px);
   }
 
-  /* Overlapping surfaces shift a little against each other with the scroll */
+  /* An area is a wider key: it rises when it is read */
+  @media (min-width: 900px) {
+    .area {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.2, 1);
+    }
+    .area:is(:hover, :focus-within) {
+      z-index: 1;
+      transform: translateY(-8px);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.4),
+        0 8px 0 rgb(var(--shade) / 0.75),
+        0 24px 30px -4px rgb(var(--shade) / 0.5);
+    }
+  }
+
+  /* With the scroll, what is higher moves more */
   @supports (animation-timeline: view()) {
     .layers {
       view-timeline: --layers;
     }
     .layer--web,
     .layer--mobile {
-      animation-name: settle, drift;
-      animation-duration: 1.1s, auto;
+      animation-name: lift, drift;
+      animation-duration: 1.5s, auto;
       animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1), linear;
-      animation-delay: 0.15s, 0s;
+      animation-delay: 0.1s, 0s;
       animation-fill-mode: backwards, both;
       animation-timeline: auto, --layers;
       animation-range:
@@ -69,10 +84,10 @@
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
-      --distance: 36px;
+      --distance: 40px;
     }
 
-    /* The pile of sheets opens as it enters */
+    /* The pile of boards opens as it enters */
     .skills {
       view-timeline: --pile;
     }
@@ -80,19 +95,19 @@
       animation: arrive linear both;
       animation-timeline: --pile;
       animation-range: entry 0% entry 90%;
-      --distance: calc((var(--sheet) - 1) * -16px);
+      --distance: calc((var(--sheet) - 1) * -14px);
     }
   }
 }
 
-@keyframes settle {
+@keyframes turn {
   from {
-    transform: translate(var(--from));
+    transform: none;
   }
 }
-@keyframes appear {
+@keyframes lift {
   from {
-    opacity: 0;
+    transform: none;
   }
 }
 @keyframes drift {
@@ -103,5 +118,53 @@
 @keyframes arrive {
   from {
     translate: 0 var(--distance);
+  }
+}
+/* Stages stand at 12.5, 37.5, 62.5 and 87.5cqi */
+@keyframes send {
+  0% {
+    opacity: 1;
+    transform: translateX(12.5cqi);
+  }
+  28%,
+  36% {
+    transform: translateX(37.5cqi);
+  }
+  62%,
+  70% {
+    transform: translateX(62.5cqi);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(87.5cqi);
+  }
+}
+@keyframes send-again {
+  0% {
+    opacity: 1;
+    transform: translateX(12.5cqi);
+  }
+  32% {
+    transform: translateX(87.5cqi);
+  }
+  42% {
+    transform: translate(87.5cqi, calc(var(--height) / 2 + 48px));
+  }
+  62% {
+    transform: translate(37.5cqi, calc(var(--height) / 2 + 48px));
+  }
+  70%,
+  78% {
+    transform: translateX(37.5cqi);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(87.5cqi);
   }
 }
