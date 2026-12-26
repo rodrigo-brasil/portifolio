@@ -106,6 +106,7 @@ function structuredData(lang) {
           'Next.js',
           'React Native',
           'Expo',
+          'Android',
           'Node.js',
           'Express',
           'MongoDB',

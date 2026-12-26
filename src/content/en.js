@@ -18,7 +18,7 @@ export default {
   },
   hero: {
     title: 'Full stack developer for web, mobile and the API behind them',
-    lead: 'I maintain and develop DonorElevate, a donor engagement platform: a web app in React and Next.js, an iOS app in React Native and REST APIs in Node.js. I have worked remotely from Brazil for this US company since April 2022.',
+    lead: 'I maintain and develop DonorElevate, a donor engagement platform: a web app in React and Next.js, a mobile app in React Native and REST APIs in Node.js. I have worked remotely from Brazil for this US company since April 2022.',
     cvCta: 'Download CV (PDF)',
     emailCta: 'Email me',
     availability: 'Open to jobs in Brazil (remote, hybrid or on-site) and remote roles abroad',
@@ -26,7 +26,7 @@ export default {
     layers: [
       { id: 'api', title: 'API', items: ['Node.js', 'Express', 'REST APIs', 'MongoDB'] },
       { id: 'web', title: 'Web app', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
-      { id: 'mobile', title: 'Mobile app', items: ['React Native', 'Expo', 'iOS'] },
+      { id: 'mobile', title: 'Mobile app', items: ['React Native', 'iOS', 'Android'] },
     ],
     facts: {
       label: 'Key facts',
@@ -48,7 +48,7 @@ export default {
       url: links.donorElevate,
       urlLabel: 'donorelevate.com',
       summary:
-        'DonorElevate helps nonprofits and US college athletic departments stay in touch with donors by text, email and video. I work across the product: web app, iOS app and API. I joined on the front end and became full stack when we rebuilt the API in Node.js.',
+        'DonorElevate helps nonprofits and US college athletic departments stay in touch with donors by text, email and video. I work across the product: web app, mobile app and API. I joined on the front end and became full stack when we rebuilt the API in Node.js.',
       caseStudy: {
         title: 'Bulk messaging within provider rate limits',
         problemTitle: 'The problem',
@@ -101,7 +101,7 @@ export default {
         {
           id: 'mobile',
           title: 'Mobile app',
-          text: 'I develop features for the iOS app in React Native, Expo and TypeScript. It is available on the App Store.',
+          text: 'I develop features for the app in React Native and TypeScript, for iOS and Android. The iOS version is on the App Store.',
           link: { label: 'App Store', href: links.appStore },
         },
         {
@@ -161,7 +161,7 @@ export default {
         name: 'Back end',
         items: ['Node.js', 'Express', 'REST APIs', 'MongoDB', 'PostgreSQL', 'Zod'],
       },
-      { id: 'mobile', name: 'Mobile', items: ['React Native', 'Expo', 'iOS'] },
+      { id: 'mobile', name: 'Mobile', items: ['React Native', 'iOS', 'Android'] },
       {
         id: 'cloud',
         name: 'Cloud and integrations',
@@ -194,7 +194,7 @@ export default {
         org: 'DonorElevate',
         place: 'US company, remote from Brasília',
         period: 'April 2022 to present',
-        text: 'Maintain and develop the web app, iOS app and API in React, React Native and Node.js. Started on the front end, now full stack.',
+        text: 'Maintain and develop the web app, mobile app and API in React, React Native and Node.js. Started on the front end, now full stack.',
       },
       {
         id: 'grow',
