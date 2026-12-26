@@ -260,9 +260,9 @@ export default {
         id: 'expenses',
         name: 'Expense tracker',
         tech: 'React, Context API, Vite',
-        text: 'Set a planned amount for each category, add expenses and see what is left for the month. Redone in 2026 with history, a dark theme and tests. The link opens with sample data.',
+        text: 'Plan an amount for each category and see what is left for the month. Redone in 2026, with tests. Opens with sample data.',
         imageAlt: 'Expense tracker with the amount left for the month above a colored bar split by category',
-        liveUrl: 'https://controle-financeiro-taupe.vercel.app/?exemplo&lang=en',
+        liveUrl: 'https://controle-financeiro-taupe.vercel.app/?exemplo',
         codeUrl: 'https://github.com/rodrigo-brasil/controle-financeiro',
       },
       {
