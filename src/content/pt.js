@@ -18,14 +18,14 @@ export default {
   },
   hero: {
     title: 'Desenvolvedor full stack: web, mobile e a API por trás dos dois',
-    lead: 'Desde abril de 2022 trabalho na DonorElevate, uma plataforma de relacionamento com doadores para ONGs e departamentos esportivos de universidades dos EUA. Programo em TypeScript: React e Next.js na web, React Native no mobile e Node.js no servidor.',
+    lead: 'Desde abril de 2022 trabalho remoto para uma empresa dos EUA, hoje na DonorElevate, plataforma de relacionamento com doadores para ONGs e departamentos esportivos de universidades. Programo em TypeScript: React e Next.js na web, React Native no mobile e Node.js no servidor.',
     cvCta: 'Baixar currículo (PDF)',
     emailCta: 'Enviar e-mail',
     facts: {
       label: 'Resumo',
       rows: [
         { term: 'Cargo', value: 'Desenvolvedor full stack' },
-        { term: 'Hoje', value: 'DonorElevate, desde abril de 2022', href: links.donorElevate },
+        { term: 'Hoje', value: 'DonorElevate (EUA), remoto desde 2022', href: links.donorElevate },
         { term: 'Onde', value: 'Brasília, Brasil (UTC-3)' },
         { term: 'Stack principal', value: 'TypeScript, React, Next.js, React Native, Node.js' },
         { term: 'Aberto a', value: 'Trabalho remoto com times internacionais' },
@@ -36,7 +36,7 @@ export default {
     title: 'Trabalho',
     main: {
       name: 'DonorElevate',
-      formerly: 'antiga Stakd',
+      formerly: 'antiga Stacked Sports',
       role: 'Desenvolvedor full stack',
       period: 'Abril de 2022 até hoje',
       url: links.donorElevate,
@@ -53,7 +53,7 @@ export default {
         {
           id: 'api',
           title: 'API',
-          text: 'Node.js e Express em TypeScript, com MongoDB, Zod e serviços do Google Cloud, como Cloud Run e Pub/Sub.',
+          text: 'Participei da reconstrução em Node.js. Hoje usa Express e TypeScript, com MongoDB, Zod e serviços do Google Cloud, como Cloud Run e Pub/Sub.',
         },
         {
           id: 'mobile',
@@ -169,7 +169,7 @@ export default {
     title: 'Trajetória',
     paragraphs: [
       'Sou formado em engenharia elétrica. Comecei projetando instalações de telecomunicações e depois fui líder de equipe na operação da GROW Mobility. Na pandemia de Covid-19 mudei de carreira para a programação, com uma bolsa do Mercado Livre e da Globant na Digital House.',
-      'Em abril de 2022 entrei na empresa que hoje se chama DonorElevate, e continuo lá. Em paralelo, estou desenvolvendo um e-commerce com ERP para uma loja de produtos odontológicos em Brasília, onde moro.',
+      'Em abril de 2022 entrei em uma empresa dos EUA, mexendo só no front-end do RecruitSuite, o produto dela para recrutamento de atletas universitários, comprado pela Teamworks em outubro daquele ano. Quando refizemos a API em Node.js, passei também para o back-end e desde então trabalho como full stack. Hoje mantenho e desenvolvo a DonorElevate.',
     ],
     photoAlt: 'Rodrigo Brasil sorrindo ao ar livre, de cabelo curto escuro e barba',
     experienceTitle: 'Experiência',
@@ -178,9 +178,9 @@ export default {
         id: 'donorelevate',
         role: 'Desenvolvedor full stack',
         org: 'DonorElevate',
-        place: 'De Brasília, DF',
+        place: 'Empresa dos EUA, remoto de Brasília',
         period: 'Abril de 2022 até hoje',
-        text: 'App web, app mobile e API de uma plataforma de relacionamento com doadores, incluindo mensagens e integrações com CRMs.',
+        text: 'Comecei no front-end e virei full stack quando refizemos a API em Node.js. Hoje mantenho e desenvolvo o app web, o app mobile e a API.',
       },
       {
         id: 'grow',

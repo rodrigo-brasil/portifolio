@@ -18,14 +18,14 @@ export default {
   },
   hero: {
     title: 'Full stack developer for web, mobile and the API behind them',
-    lead: 'Since April 2022 I have worked on DonorElevate, a donor engagement platform for nonprofits and US college athletic departments. I write TypeScript: React and Next.js on the web, React Native on mobile, Node.js on the server.',
+    lead: 'Since April 2022 I have worked remotely for a US company, now on DonorElevate, its donor engagement platform for nonprofits and college athletics. I write TypeScript: React and Next.js on the web, React Native on mobile, Node.js on the API.',
     cvCta: 'Download CV (PDF)',
     emailCta: 'Email me',
     facts: {
       label: 'Key facts',
       rows: [
         { term: 'Role', value: 'Full stack developer' },
-        { term: 'Currently', value: 'DonorElevate, since April 2022', href: links.donorElevate },
+        { term: 'Currently', value: 'DonorElevate (US), remote since 2022', href: links.donorElevate },
         { term: 'Location', value: 'Brasília, Brazil (UTC-3)' },
         { term: 'Main stack', value: 'TypeScript, React, Next.js, React Native, Node.js' },
         { term: 'Open to', value: 'Remote work with international teams' },
@@ -36,7 +36,7 @@ export default {
     title: 'Work',
     main: {
       name: 'DonorElevate',
-      formerly: 'formerly Stakd',
+      formerly: 'formerly Stacked Sports',
       role: 'Full stack developer',
       period: 'April 2022 to present',
       url: links.donorElevate,
@@ -53,7 +53,7 @@ export default {
         {
           id: 'api',
           title: 'API',
-          text: 'Node.js and Express in TypeScript, with MongoDB, Zod and Google Cloud services such as Cloud Run and Pub/Sub.',
+          text: 'I helped rebuild it in Node.js. It runs on Express and TypeScript, with MongoDB, Zod and Google Cloud services such as Cloud Run and Pub/Sub.',
         },
         {
           id: 'mobile',
@@ -169,7 +169,7 @@ export default {
     title: 'Background',
     paragraphs: [
       'I have a degree in electrical engineering. I started out on installation designs for telecom sites, then ran daily operations as a team lead at GROW Mobility. During the Covid-19 pandemic I changed careers to software, with a Digital House scholarship offered by Mercado Livre and Globant.',
-      'In April 2022 I joined the company that is now DonorElevate, and I still work there. On the side I am building a commerce platform and ERP for a dental supplies store in Brasília, where I live.',
+      'In April 2022 I joined a US company, working only on the front end of RecruitSuite, its college recruiting product, which Teamworks acquired that October. When we rebuilt the API in Node.js I moved into the back end, and I have worked full stack ever since. Today I maintain and develop DonorElevate.',
     ],
     photoAlt: 'Rodrigo Brasil smiling outdoors, with short dark hair and a beard',
     experienceTitle: 'Experience',
@@ -178,9 +178,9 @@ export default {
         id: 'donorelevate',
         role: 'Full stack developer',
         org: 'DonorElevate',
-        place: 'From Brasília, Brazil',
+        place: 'US company, remote from Brasília',
         period: 'April 2022 to present',
-        text: 'Web app, mobile app and API of a donor engagement platform, including messaging and CRM integrations.',
+        text: 'Started on the front end and moved to full stack when we rebuilt the API in Node.js. Today I maintain and develop the web app, mobile app and API.',
       },
       {
         id: 'grow',
