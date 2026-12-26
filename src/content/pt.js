@@ -126,7 +126,7 @@ export default {
       status: 'Em desenvolvimento',
       period: 'Desde dezembro de 2026',
       summary:
-        'Um projeto paralelo para uma loja de Brasília: a loja virtual para os clientes e o ERP para a equipe. O back-end é Medusa v2 com Node.js e PostgreSQL, a loja é Next.js e o ERP é React com Vite.',
+        'Um projeto paralelo para uma loja de Brasília: a loja virtual para os clientes e o ERP para a equipe. O back-end é Node.js com PostgreSQL, a loja é Next.js e o ERP é React com Vite.',
       points: [
         {
           title: 'Preços no varejo e no B2B',

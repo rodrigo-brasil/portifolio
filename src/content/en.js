@@ -126,7 +126,7 @@ export default {
       status: 'In development',
       period: 'Since December 2026',
       summary:
-        'A side project for a store in Brasília: an online shop for customers and an ERP for the staff. The backend is Medusa v2 with Node.js and PostgreSQL, the storefront is Next.js and the ERP is React with Vite.',
+        'A side project for a store in Brasília: an online shop for customers and an ERP for the staff. The backend is Node.js with PostgreSQL, the storefront is Next.js and the ERP is React with Vite.',
       points: [
         {
           title: 'Retail and B2B pricing',
