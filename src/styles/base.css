@@ -1,0 +1,353 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Arial resized to the metrics of Geist, so the font swap does not move the text. */
+@font-face {
+  font-family: 'Geist fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 101.8%;
+  ascent-override: 98.7%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+/* Light comes from the upper left. A tone sets a surface (lit at --high, away from the light at --low),
+   its thickness (--side), its lit edge (--rim) and the text colours that are legible on all of it. */
+:root {
+  color-scheme: light dark;
+
+  --canvas: #f3f1ec;
+  --light: #f8f6f1;
+  --ink: #1f1e1c;
+  --muted: #5f5e59;
+  --shade: 48 43 34;
+}
+.tone-cream {
+  --high: #fffdf8;
+  --surface: #faf6ed;
+  --low: #efe9dc;
+  --side: #c9c1b0;
+  --rim: #ffffff;
+  --ink: #1f1e1c;
+  --muted: #5f5e59;
+}
+.tone-stone {
+  --high: #ebe7df;
+  --surface: #dad6cd;
+  --low: #ccc7bb;
+  --side: #989181;
+  --rim: #fbf9f4;
+  --ink: #1f1e1c;
+  --muted: #4b4740;
+}
+.tone-slate {
+  --high: #6c7077;
+  --surface: #62666d;
+  --low: #51555b;
+  --side: #32353a;
+  --rim: #a9aeb7;
+  --ink: #ffffff;
+  --muted: #ffffff;
+}
+.tone-graphite {
+  --high: #38362f;
+  --surface: #262522;
+  --low: #191816;
+  --side: #090908;
+  --rim: #6e6a61;
+  --ink: #f8f7f3;
+  --muted: #c4c2bd;
+}
+
+/* In the dark a shadow says little, so the surfaces themselves are lighter the closer they are. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #1b1a18;
+    --light: #24221f;
+    --ink: #f3f1ec;
+    --muted: #aeaca7;
+    --shade: 0 0 0;
+  }
+  .tone-cream {
+    --high: #45423b;
+    --surface: #37352f;
+    --low: #2d2b27;
+    --side: #24221e;
+    --rim: #7d796e;
+    --ink: #f3f1ec;
+    --muted: #c4c2bd;
+  }
+  .tone-stone {
+    --high: #5f5b52;
+    --surface: #4f4b44;
+    --low: #413e38;
+    --side: #312e28;
+    --rim: #9c978a;
+    --ink: #f8f7f3;
+    --muted: #dad6cd;
+  }
+  .tone-slate {
+    --high: #6c7077;
+    --surface: #5d6168;
+    --low: #494d53;
+    --side: #30343a;
+    --rim: #a9aeb7;
+    --muted: #ffffff;
+  }
+  .tone-graphite {
+    --high: #45423b;
+    --surface: #36332e;
+    --low: #292724;
+    --side: #1d1b18;
+    --rim: #6e6a61;
+  }
+}
+
+[class*='tone-'] {
+  color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--light);
+  color: var(--ink);
+  font:
+    400 1rem/1.55 'Geist',
+    'Geist fallback',
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  padding-block: 3px;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: #1f1e1c;
+  color: #f8f7f3;
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+/* A key: it stands on its side and goes down when it is pressed */
+.button {
+  --key: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#fffdf8, #ebe7df);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgb(var(--shade) / 0.28),
+    0 var(--key) 0 1px #989181,
+    0 calc(var(--key) + 8px) 14px rgb(var(--shade) / 0.3);
+  color: #1f1e1c;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button--primary {
+  background: linear-gradient(#45423b, #1f1e1c);
+  box-shadow:
+    inset 0 1px 0 #89867d,
+    0 0 0 1px #11100f,
+    0 var(--key) 0 1px #0b0a0a,
+    0 calc(var(--key) + 10px) 18px rgb(var(--shade) / 0.42);
+  color: #f8f7f3;
+}
+@media (prefers-color-scheme: dark) {
+  .button {
+    background: linear-gradient(#56534b, #3b3a36);
+    box-shadow:
+      inset 0 1px 0 #9c978a,
+      0 var(--key) 0 #11100f,
+      0 calc(var(--key) + 8px) 14px rgb(0 0 0 / 0.5);
+    color: #f8f7f3;
+  }
+  .button--primary {
+    background: linear-gradient(#ffffff, #dad6cd);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 var(--key) 0 #89867d,
+      0 calc(var(--key) + 8px) 14px rgb(0 0 0 / 0.5);
+    color: #1f1e1c;
+  }
+}
+.button:hover {
+  text-decoration: underline;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 20px;
+  max-width: none;
+  color: var(--muted);
+}
+.inline-list li {
+  display: inline;
+}
+.inline-list li:not(:last-child)::after {
+  content: ', ';
+}
+
+.label,
+.facts dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* In columns, an entry without a date keeps its title level with the others */
+@media (min-width: 900px) {
+  .entries li:not(:has(.label)) {
+    padding-top: 1.36rem;
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.header__name strong {
+  font-weight: 500;
+  display: block;
+  line-height: 1.3;
+}
+.header__name span {
+  color: var(--muted);
+}
+.header__nav {
+  order: 1;
+  width: 100%;
+}
+.header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 4vw, 20px);
+}
+.header__nav a,
+.header__lang,
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header__nav a {
+  text-decoration: none;
+}
+.header__nav a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 900px) {
+  .header {
+    column-gap: 32px;
+  }
+  .header__name strong {
+    display: inline;
+    margin-right: 0.35em;
+  }
+  .header__nav {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+  }
+  .header__nav ul {
+    column-gap: 28px;
+  }
+}
+
+.contact__links {
+  display: flex;
+  gap: 24px;
+}
+.footer {
+  align-items: baseline;
+}
+

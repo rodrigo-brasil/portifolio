@@ -1,49 +1,76 @@
-<h1 align="center">
-  💻<br>Meu Portfólio
-</h1>
+# rodrigobrasil.dev.br
 
-<h4 align="center">
-  Portfólio criado com o intuito de mostrar meus projetos ao decorrer da minha carreira e estudos.
-</h4>
+Personal site of Rodrigo Brasil, full stack developer in Brasília, Brazil.
+English at [rodrigobrasil.dev.br](https://rodrigobrasil.dev.br/), Brazilian Portuguese at [/pt/](https://rodrigobrasil.dev.br/pt/).
 
-![Resultado final do projeto](src/assets/preview.png)
+![Home page of the site](docs/preview.webp)
 
-<h4 align="center"><a href="https://rodrigobrasil.dev.br/">Clique para visitar o projeto</a></h4>
+## Stack
 
-## 📚 Seções
-O site é composto por 5 seções diferentes:
+- React 18 and Vite, plain CSS, no other runtime dependencies
+- Both pages are prerendered to static HTML at build time and hydrated in the browser
+- Contact is by WhatsApp and email links, so there is no form, key or server to maintain
+- Hosted on Vercel
 
-- **Home:** Nele temos uma breve apresentação;
-- **Quem sou:** Nessa seção tenho uma descrição dizendo um pouco sobre quem sou;
-- **Conhecimentos:** Nele apresentamos meus conhecimentos em algumas linguagens, frameworks e ferramentas ;
-- **Projetos:** Apresenta alguns projetos desenvolvidos e com link direto para os respectivos códigos no GitHub;
-- **Contato:** Um formulário para envio de email;
+## Run it
 
----
+```sh
+npm ci
+npm run dev
+```
 
-## 💼 Tecnologias utilizadas
-Para o desenvolvimento deste site utilizei as seguintes tecnologias:
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Builds the site and writes `dist/index.html` and `dist/pt/index.html` |
+| `npm run preview` | Serves the last build (`npm run serve` does the same) |
+| `npm run lint` | ESLint |
 
-- HTML;
-- JavaScript;
-- React
-- React hook-form
-- Styled-components
-- Dotenv
-- React Bootstrap
+## Edit the content
 
----
+| What | Where |
+| --- | --- |
+| Page text, English | `src/content/en.js` |
+| Page text, Portuguese | `src/content/pt.js` |
+| Email, profile and CV links | `src/content/links.js` |
+| Page titles, descriptions and structured data | `src/seo/head.js` |
+| CV text | `cv/cv.en.html` and `cv/cv.pt.html` |
 
-## :metal: Autor<br>
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/rodrigo-brasil">
-        <img src="https://avatars.githubusercontent.com/u/66784288" width="100px;" alt="Foto do Rodrigo Brasil no GitHub"/><br>
-        <sub>
-          <b>Rodrigo Brasil</b>
-        </sub>
-      </a>
-    </td>
-  </tr>
-</table>
+`en.js` and `pt.js` must keep the same keys, the same ids and the same number of items. The CV and the structured data repeat some facts from the page, such as job dates, so update them together.
+
+## Regenerate files
+
+The generated files are committed, so a normal build does not need these tools.
+
+| Command | Output | Needs |
+| --- | --- | --- |
+| `npm run cv` | `public/rodrigo-brasil-cv.pdf` and `public/rodrigo-brasil-cv-pt.pdf` | Playwright with Chromium |
+| `npm run og` | Social images and raster icons in `public/` | Playwright with Chromium |
+| `npm run images` | Photo and screenshots in `src/assets/img/` | ImageMagick and the full git history |
+| `npm run images -- photo` | Only the photo | ImageMagick |
+
+To change the photo, replace `src/assets/photo.jpg`, set `photo_crop` at the top of `scripts/build-images.sh` and run `npm run images -- photo`.
+
+Playwright is not a project dependency. Install it globally with `npm i -g playwright` and `npx playwright install chromium`, and set `NODE_PATH` to the output of `npm root -g` if Node does not find it.
+
+## Tests
+
+```sh
+npm run build
+npm test          # content, head tags and built HTML
+npm run test:e2e  # browser tests, needs Playwright
+```
+
+The browser tests block every request to another host.
+
+## Design
+
+Four neutral tones (Paper, Stone, Slate and Graphite) in light and dark, following the system setting. The colours are in `src/styles/base.css` and the layout is in `src/styles/site.css`.
+
+The page is built as solid layers under one light, from the top left. `src/styles/depth.css` holds the elevation: `.raised` and `.raised--high` for panels, `.slab` for the thick blocks, the 3D scene at the top and the diagram of the case study. The drawings are CSS and illustrative, not product screens.
+
+Movement is in `src/styles/motion.css`: mostly transforms and opacity, and none of it with reduced motion. Two small scripts help it: `Layers.jsx` turns the scene towards the mouse, and `CaseStudy.jsx` plays the diagram once when it is seen.
+
+## Font
+
+Geist, under the SIL Open Font License. The licence file sits next to the font files, in `src/assets/fonts/` and `cv/fonts/`.
