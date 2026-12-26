@@ -9,7 +9,7 @@ English at [rodrigobrasil.dev.br](https://rodrigobrasil.dev.br/), Brazilian Port
 
 - React 18 and Vite, plain CSS, no other runtime dependencies
 - Both pages are prerendered to static HTML at build time and hydrated in the browser
-- The contact form posts to the EmailJS REST API
+- Contact is by WhatsApp and email links, so there is no form, key or server to maintain
 - Hosted on Vercel
 
 ## Run it
@@ -25,18 +25,6 @@ npm run dev
 | `npm run build` | Builds the site and writes `dist/index.html` and `dist/pt/index.html` |
 | `npm run preview` | Serves the last build (`npm run serve` does the same) |
 | `npm run lint` | ESLint |
-
-## Environment variables
-
-The contact form needs three EmailJS values. Put them in `.env.local` for local work and in the Vercel project settings for production. They are read at build time.
-
-| Variable | Value |
-| --- | --- |
-| `VITE_APP_SERVICE` | EmailJS service ID |
-| `VITE_APP_TEMPLATE_ID` | EmailJS template ID |
-| `VITE_APP_USER_ID` | EmailJS public key |
-
-The template receives `name`, `email`, `subject` and `message`. Without the variables the site still works, but the form shows its failure message and the email address.
 
 ## Edit the content
 
@@ -73,7 +61,7 @@ npm test          # content, head tags and built HTML
 npm run test:e2e  # browser tests, needs Playwright
 ```
 
-The browser tests intercept every request to EmailJS, so they never send an email.
+The browser tests block every request to another host.
 
 ## Design
 

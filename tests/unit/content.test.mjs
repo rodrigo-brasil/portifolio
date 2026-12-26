@@ -47,9 +47,9 @@ const LIMITS = {
   'projects.items.*.text': 150,
   'projects.items.*.imageAlt': 100,
   'contact.text': 200,
-  'contact.form.submit': 20,
-  'contact.form.success': 120,
-  'contact.form.failure': 140,
+  'contact.direct.text': 80,
+  'contact.direct.whatsapp': 24,
+  'contact.direct.email': 20,
 };
 
 test('both languages have the same keys and list lengths', () => {

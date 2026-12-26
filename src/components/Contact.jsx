@@ -1,8 +1,8 @@
 import { links } from '../content/links.js';
-import ContactForm from './ContactForm.jsx';
 import Section from './Section.jsx';
 
 export default function Contact({ content }) {
+  const { direct } = content;
   return (
     <Section id="contact" title={content.title} className="contact tone-graphite">
       <div className="contact__intro">
@@ -19,8 +19,18 @@ export default function Contact({ content }) {
           </li>
         </ul>
       </div>
-      <div className="contact__form tone-cream raised raised--high">
-        <ContactForm content={content.form} />
+      <div className="contact__direct tone-cream raised raised--high">
+        <h3>{direct.title}</h3>
+        <p>{direct.text}</p>
+        <a
+          className="button button--primary"
+          href={`https://wa.me/${links.whatsapp}?text=${encodeURIComponent(direct.whatsappMessage)}`}
+        >
+          {direct.whatsapp}
+        </a>
+        <a className="button" href={`mailto:${links.email}?subject=${encodeURIComponent(direct.emailSubject)}`}>
+          {direct.email}
+        </a>
       </div>
     </Section>
   );

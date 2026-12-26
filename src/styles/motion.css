@@ -30,10 +30,10 @@
   .button {
     transition: transform 0.14s ease-out;
   }
-  .button:not(:disabled):hover {
+  .button:hover {
     transform: translateY(-1px);
   }
-  .button:not(:disabled):active {
+  .button:active {
     --key: 1px;
     transform: translateY(4px);
   }
@@ -80,7 +80,7 @@
 
     .side__body,
     .photo,
-    .contact__form {
+    .contact__direct {
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;

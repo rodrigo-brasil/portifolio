@@ -1,5 +1,5 @@
-// Browser tests on a production build with dummy EmailJS values.
-// Every request that leaves localhost is intercepted, so no email is ever sent.
+// Browser tests on a production build.
+// Every request that leaves localhost is blocked and fails the test.
 import { after, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -27,11 +27,9 @@ try {
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), 'portfolio-e2e-'));
-const DUMMY = { VITE_APP_SERVICE: 'svc', VITE_APP_TEMPLATE_ID: 'tpl', VITE_APP_USER_ID: 'usr' };
-const UNSET = { VITE_APP_SERVICE: undefined, VITE_APP_TEMPLATE_ID: undefined, VITE_APP_USER_ID: undefined };
 
-// Builds a copy, so dist/ and .env.local are left alone.
-function build(name, env) {
+// Builds a copy, so dist/ is left alone.
+function build(name) {
   const dir = join(temp, name);
   for (const path of ['src', 'public', 'scripts', 'index.html', 'package.json', 'vite.config.js']) {
     cpSync(join(root, path), join(dir, path), { recursive: true });
@@ -39,7 +37,6 @@ function build(name, env) {
   symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'));
   const result = spawnSync('npm', ['run', 'build'], {
     cwd: dir,
-    env: { ...process.env, ...env },
     encoding: 'utf8',
     shell: process.platform === 'win32',
   });
@@ -76,8 +73,7 @@ async function serve(dist) {
 }
 
 const servers = [];
-const site = await serve(build('configured', DUMMY));
-const siteWithoutEnv = await serve(build('unconfigured', UNSET));
+const site = await serve(build('site'));
 const browser = await chromium.launch();
 
 after(async () => {
@@ -87,26 +83,14 @@ after(async () => {
 });
 
 // Runs `check` on a fresh page, then fails if the page logged an error or called another host.
-// `emailjs` answers the form request: a status code, 'offline' or 'hang'.
-async function withPage({ path = '/', origin = site, emailjs, expectLog, ...options }, check) {
+async function withPage({ path = '/', origin = site, expectLog, ...options }, check) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...options });
   const problems = [];
-  const sent = [];
   await context.route(
     (url) => url.origin !== origin,
-    async (route) => {
-      const request = route.request();
-      if (emailjs === undefined || request.url() !== 'https://api.emailjs.com/api/v1.0/email/send') {
-        problems.push(`request to ${request.url()}`);
-        return route.abort();
-      }
-      const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
-      if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-      sent.push(request.postDataJSON());
-      if (emailjs === 'hang') return;
-      if (emailjs === 'offline') return route.abort();
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      return route.fulfill({ status: emailjs, headers, body: '' });
+    (route) => {
+      problems.push(`request to ${route.request().url()}`);
+      return route.abort();
     },
   );
   const page = await context.newPage();
@@ -116,7 +100,7 @@ async function withPage({ path = '/', origin = site, emailjs, expectLog, ...opti
   });
   try {
     await page.goto(origin + path, { waitUntil: 'networkidle' });
-    await check(page, sent);
+    await check(page);
     assert.deepEqual(problems, []);
   } finally {
     await context.close();
@@ -126,14 +110,7 @@ async function withPage({ path = '/', origin = site, emailjs, expectLog, ...opti
 const overflow = (page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-const MESSAGE = { name: 'Ana Lima', email: 'ana@studio.design', subject: 'Remote role', message: 'Hello\nthere' };
-async function fillForm(page) {
-  for (const [name, value] of Object.entries(MESSAGE)) await page.fill(`[name=${name}]`, value);
-}
-
 for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
-  const { form } = content.contact;
-
   describe(content.lang, { concurrency: 8 }, () => {
     test('the page works at every width, in light and dark', () =>
       Promise.all(
@@ -168,7 +145,7 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
           await Promise.all(timed.map((animation) => animation.finished));
           scrollTo(0, document.documentElement.scrollHeight);
           await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          return [...document.querySelectorAll('.layer > *, .side__body, .skills > div, .photo, .contact__form')]
+          return [...document.querySelectorAll('.layer > *, .side__body, .skills > div, .photo, .contact__direct')]
             .map((element) => getComputedStyle(element))
             .every(({ opacity, translate }) => opacity === '1' && ['none', '0px'].includes(translate));
         });
@@ -227,82 +204,30 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
         assert.equal(await page.locator('h1').innerText(), other.hero.title);
       }));
 
-    test('without JavaScript the text is there and the form explains itself', () =>
+    test('without JavaScript the text and the contact links are there', () =>
       withPage({ path, javaScriptEnabled: false }, async (page) => {
         assert.equal(await page.locator('h1').innerText(), content.hero.title);
         for (const { text } of content.work.main.areas) assert.ok(await page.getByText(text).isVisible());
-        // Text selectors skip <noscript>, so this one is found by tag.
-        assert.equal(await page.locator('noscript p').innerText(), form.noscript);
-        assert.ok(await page.getByRole('button').isDisabled());
+        assert.ok(await page.getByRole('link', { name: content.contact.direct.whatsapp }).isVisible());
       }));
 
-    test('form: invalid fields are marked, described and focused, and nothing is sent', () =>
-      withPage({ path, emailjs: 200 }, async (page, sent) => {
-        assert.equal(await page.locator('[aria-invalid]').count(), 0);
-        await page.fill('[name=name]', '   ');
-        await page.fill('[name=email]', 'ana@studio');
-        await page.getByRole('button').click();
-        assert.equal(await page.locator('[aria-invalid=true]').count(), 4);
-        assert.equal(await page.evaluate(() => document.activeElement.name), 'name');
-        assert.ok(await page.getByText(form.errors.summary).isVisible());
-        const description = (name) =>
-          page.locator(`[name=${name}]`).evaluate(
-            (field) => document.getElementById(field.getAttribute('aria-describedby')).textContent,
-          );
-        assert.equal(await description('name'), form.errors.required);
-        assert.equal(await description('email'), form.errors.email);
-        await fillForm(page);
-        assert.equal(await page.locator('[aria-invalid]').count(), 0);
-        assert.deepEqual(sent, []);
+    test('contact: WhatsApp and email open with the right address and text', () =>
+      withPage({ path }, async (page) => {
+        const { direct } = content.contact;
+        const href = async (name) =>
+          new URL(await page.locator('.contact__direct').getByRole('link', { name }).getAttribute('href'));
+        const whatsapp = await href(direct.whatsapp);
+        assert.equal(whatsapp.origin + whatsapp.pathname, `https://wa.me/${links.whatsapp}`);
+        assert.equal(whatsapp.searchParams.get('text'), direct.whatsappMessage);
+        const email = await href(direct.email);
+        assert.equal(email.protocol + email.pathname, `mailto:${links.email}`);
+        assert.equal(email.searchParams.get('subject'), direct.emailSubject);
       }));
 
-    test('form: success only after a 2xx answer', () =>
-      withPage({ path, emailjs: 200 }, async (page, sent) => {
-        await fillForm(page);
-        await page.getByRole('button').click();
-        assert.equal(await page.getByRole('button').innerText(), form.sending);
-        assert.ok(await page.getByRole('button').isDisabled());
-        assert.equal(await page.getByText(form.success).count(), 0);
-        await page.getByText(form.success).waitFor();
-        assert.equal(await page.inputValue('[name=message]'), '');
-        assert.deepEqual(sent, [
-          { service_id: 'svc', template_id: 'tpl', user_id: 'usr', template_params: MESSAGE },
-        ]);
-      }));
-
-    const failures = {
-      'a 400 answer': { emailjs: 400, requests: 1 },
-      'no connection': { emailjs: 'offline', requests: 1 },
-      'no answer in time': { emailjs: 'hang', requests: 1 },
-      'missing environment variables': { origin: siteWithoutEnv, emailjs: 200, requests: 0 },
-    };
-    for (const [name, { requests, ...options }] of Object.entries(failures)) {
-      test(`form: ${name} shows the failure and keeps the text`, () =>
-        withPage({ path, expectLog: /Failed to load resource/, ...options }, async (page, sent) => {
-          if (options.emailjs === 'hang') {
-            // Makes the 15 s limit of the form pass in 0.3 s. Any other limit stays, and fails the test.
-            await page.evaluate(() => {
-              const timeout = AbortSignal.timeout.bind(AbortSignal);
-              AbortSignal.timeout = (ms) => timeout(ms === 15000 ? 300 : ms);
-            });
-          }
-          await fillForm(page);
-          await page.getByRole('button').click();
-          await page.getByText(form.failure).waitFor({ timeout: 5000 });
-          assert.equal(await page.getByText(form.success).count(), 0);
-          assert.equal(await page.locator('form a').getAttribute('href'), `mailto:${links.email}`);
-          for (const [field, value] of Object.entries(MESSAGE)) {
-            assert.equal(await page.inputValue(`[name=${field}]`), value);
-          }
-          assert.ok(await page.getByRole('button').isEnabled());
-          assert.equal(sent.length, requests);
-        }));
-    }
-
-    test('keyboard only: every control in order, always with visible focus, and the form can be sent', () =>
-      withPage({ path, emailjs: 200 }, async (page, sent) => {
+    test('keyboard only: every control in order, always with visible focus', () =>
+      withPage({ path }, async (page) => {
         const total = await page.evaluate(() => {
-          window.controls = [...document.querySelectorAll('a[href], button, input, textarea')];
+          window.controls = [...document.querySelectorAll('a[href]')];
           return window.controls.length;
         });
         for (let index = 0; index < total; index += 1) {
@@ -321,15 +246,6 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
         await page.keyboard.press('Tab');
         assert.equal(await page.evaluate(() => window.controls.indexOf(document.activeElement)), -1, 'focus is trapped');
 
-        await page.focus('[name=name]');
-        for (const value of Object.values(MESSAGE)) {
-          await page.keyboard.type(value);
-          await page.keyboard.press('Tab');
-        }
-        await page.keyboard.press('Enter');
-        await page.getByText(form.success).waitFor();
-        assert.equal(sent.length, 1);
-
         await page.getByText(content.skipLink).focus();
         await page.keyboard.press('Enter');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
@@ -340,7 +256,6 @@ for (const [content, path] of [[en, '/'], [pt, '/pt/']]) {
 test('/pt without the slash is the Portuguese page', () =>
   withPage({ path: '/pt' }, async (page) => {
     assert.equal(await page.locator('h1').innerText(), pt.hero.title);
-    assert.ok(await page.getByRole('button', { name: pt.contact.form.submit }).isEnabled());
   }));
 
 test('an unknown address gives the 404 page with links to both languages', () =>

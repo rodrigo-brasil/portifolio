@@ -72,9 +72,9 @@ for (const [content, file] of [[en, 'index.html'], [pt, 'pt/index.html']]) {
 }
 
 // Old contact details, the old company address and the age.
-const BANNED = /gmail|hotmail|98381|stakd\.app|years old|anos de idade/i;
+const BANNED = /gmail|hotmail|stakd\.app|years old|anos de idade/i;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
-const ALLOWED_EMAILS = [links.email, 'name@example.com', 'nome@exemplo.com'];
+const ALLOWED_EMAILS = [links.email];
 
 test('no old contact details in the source, the CV or the build', () => {
   const files = [...filesIn('src'), ...filesIn('cv'), ...filesIn('dist'), `${root}README.md`].filter(
